@@ -23,6 +23,10 @@ The classifier result measures cropped signs on the validation split used for ch
 | [`leftdrive/`](leftdrive/) | ROS 2 perception and control nodes, Gazebo scenario generation, RViz setup, evaluator, and replay benchmarks. |
 | [`reports/`](reports/) | Technical report sources and figures for the two model-training experiments. |
 
+## Project report and presentation
+
+[Project report (.docx)](https://github.com/AshwinderPalSingh/Edge-AI-and-Data-Centre-Vision-project/releases/download/v1.0.0/Edge_Vision_Project_Report_102309076.docx) · [PowerPoint presentation (.pptx)](https://github.com/AshwinderPalSingh/Edge-AI-and-Data-Centre-Vision-project/releases/download/v1.0.0/Edge_Vision_Project_Presentation_102309076.pptx)
+
 ## Executed demo notebooks
 
 [Open the six notebooks](notebooks/model_demos/) to see one dataset case per model with predictions and figures already saved. The [downloadable bundle](https://github.com/AshwinderPalSingh/Edge-AI-and-Data-Centre-Vision-project/releases/download/v1.0.0/Executed_Model_Demo_Notebooks.zip) also includes the sample images and annotation files.
