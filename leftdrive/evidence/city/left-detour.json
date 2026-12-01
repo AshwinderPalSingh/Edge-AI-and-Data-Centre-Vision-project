@@ -1,0 +1,136 @@
+{
+  "scenario": "city_closure",
+  "destination": "northeast",
+  "start": "market",
+  "goal": true,
+  "terminal": "arrived",
+  "goal_distance_m": 0.9304147819183957,
+  "traveled_m": 214.91404969433074,
+  "overlaps": [],
+  "contact_guard": [],
+  "traffic_displacement_m": {
+    "traffic_parked_0": 0.0,
+    "traffic_parked_1": 0.0,
+    "traffic_cross_town": 28.69599999999997,
+    "traffic_north_service": 150.73659520002286
+  },
+  "closest_following_gap_m": 19.138422134298327,
+  "route_changes": [
+    {
+      "stamp": 3.7,
+      "route": "B1 / C1 / D1 / D2 / D3 / D4",
+      "closed": []
+    },
+    {
+      "stamp": 12.34,
+      "route": "B1 / C1 / C2 / C3 / D3 / D4",
+      "closed": [
+        [
+          "C1",
+          "D1"
+        ]
+      ]
+    },
+    {
+      "stamp": 28.42,
+      "route": "C1 / C2 / C3 / D3 / D4",
+      "closed": [
+        [
+          "C1",
+          "D1"
+        ]
+      ]
+    },
+    {
+      "stamp": 42.42,
+      "route": "C2 / C3 / D3 / D4",
+      "closed": [
+        [
+          "C1",
+          "D1"
+        ]
+      ]
+    },
+    {
+      "stamp": 55.84,
+      "route": "C3 / D3 / D4",
+      "closed": [
+        [
+          "C1",
+          "D1"
+        ]
+      ]
+    },
+    {
+      "stamp": 73.92,
+      "route": "D3 / D4",
+      "closed": [
+        [
+          "C1",
+          "D1"
+        ]
+      ]
+    }
+  ],
+  "sign_events": [
+    {
+      "label": "13",
+      "action": "yield",
+      "probability": 0.8779564797878265,
+      "relevance": 1.0,
+      "edge": [
+        "B1",
+        "C1"
+      ],
+      "along": 50.62204062886214,
+      "stamp": 6.256,
+      "box": [
+        423,
+        146,
+        451,
+        175
+      ]
+    },
+    {
+      "label": "38",
+      "action": "keep right",
+      "probability": 0.8877436518669128,
+      "relevance": 1.0,
+      "edge": [
+        "C3",
+        "D3"
+      ],
+      "along": 18.50976556982962,
+      "stamp": 56.176,
+      "box": [
+        364,
+        139,
+        408,
+        184
+      ]
+    },
+    {
+      "label": "0",
+      "action": "speed limit 20 km/h",
+      "probability": 0.8002621233463287,
+      "relevance": 1.0,
+      "edge": [
+        "D3",
+        "D4"
+      ],
+      "along": 13.194200405094008,
+      "stamp": 74.256,
+      "box": [
+        246,
+        122,
+        330,
+        206
+      ]
+    }
+  ],
+  "local_bypass_frames": 0,
+  "frames": 287,
+  "duration_sim_s": 79.556,
+  "camera_command_p95_ms": 411.99999999999903,
+  "last_reason": "destination northeast reached"
+}

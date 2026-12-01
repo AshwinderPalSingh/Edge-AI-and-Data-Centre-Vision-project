@@ -1,0 +1,26 @@
+{
+  "goal": "59.470,43.093",
+  "lane": [
+    "A2",
+    "B2"
+  ],
+  "reason": "persistent vehicle in the lane, no safe maneuver",
+  "estimated_rear_axle_xy": [
+    -35.89082000114797,
+    2.2195816262577264
+  ],
+  "obstacle_xy": [
+    -29.456866897388405,
+    2.105296102281832
+  ],
+  "parked_actor": [
+    -28.0,
+    1.85,
+    0.0
+  ],
+  "traffic_during_100_s_window": {
+    "traffic_moving_lead": 0.0,
+    "traffic_market_local": 0.0,
+    "traffic_cross_town": 0.0
+  }
+}

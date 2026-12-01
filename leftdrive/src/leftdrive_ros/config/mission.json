@@ -1,0 +1,29 @@
+{
+  "name": "Depot to Parcel Bay",
+  "entry": [0, 19],
+  "decision_marker": 19,
+  "direct": [20, 69],
+  "diversion": [70, 119],
+  "arrival": [120, 127],
+  "goal_marker": 125,
+  "cruise_speed": 3.1,
+  "junction_speed": 1.65,
+  "standstill_gap": 2.1,
+  "following_time": 1.15,
+  "delay": 0.45,
+  "bbox_range_margin": 0.62,
+  "braking": 1.5,
+  "decision_window": 17.0,
+  "stop_gate_clearance": 4.12,
+  "sign_probability": 0.58,
+  "sign_relevance": 0.57,
+  "side_rule": 0.5,
+  "sign_actions": {"14": "stop", "12": "priority"},
+  "route_graph": {
+    "Depot": ["Post Office Junction"],
+    "Post Office Junction": ["North Road", "West Road"],
+    "North Road": ["Library Corner", "Bay Junction"],
+    "West Road": ["West Corner", "Bay Junction"],
+    "Bay Junction": ["Parcel Bay"]
+  }
+}

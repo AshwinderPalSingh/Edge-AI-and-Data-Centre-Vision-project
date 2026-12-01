@@ -1,0 +1,273 @@
+{
+  "scenario": "city_open",
+  "destination": "northeast",
+  "start": "depot",
+  "goal": true,
+  "terminal": "arrived",
+  "goal_distance_m": 0.8363123553775935,
+  "traveled_m": 324.17758139070554,
+  "overlaps": [],
+  "contact_guard": [],
+  "traffic_displacement_m": {
+    "traffic_moving_lead": 115.12050299503717,
+    "traffic_cross_town": 120.37272597446996,
+    "traffic_north_service": 150.73659520002286
+  },
+  "closest_following_gap_m": 7.069999999999997,
+  "route_changes": [
+    {
+      "stamp": 4.284,
+      "route": "A0 / A1 / A2 / A3 / B3 / C3 / D3 / D4",
+      "closed": []
+    },
+    {
+      "stamp": 28.7,
+      "route": "A1 / A2 / A3 / B3 / C3 / D3 / D4",
+      "closed": []
+    },
+    {
+      "stamp": 55.952,
+      "route": "A2 / A3 / B3 / C3 / D3 / D4",
+      "closed": []
+    },
+    {
+      "stamp": 113.452,
+      "route": "A3 / B3 / C3 / D3 / D4",
+      "closed": []
+    },
+    {
+      "stamp": 122.368,
+      "route": "B3 / C3 / D3 / D4",
+      "closed": []
+    },
+    {
+      "stamp": 139.532,
+      "route": "C3 / D3 / D4",
+      "closed": []
+    },
+    {
+      "stamp": 161.032,
+      "route": "D3 / D4",
+      "closed": []
+    }
+  ],
+  "sign_events": [
+    {
+      "label": "0",
+      "action": "speed limit 20 km/h",
+      "probability": 0.6939036548137665,
+      "relevance": 1.0,
+      "edge": [
+        "A0",
+        "A1"
+      ],
+      "along": 26.210876836800914,
+      "stamp": 4.532,
+      "box": [
+        430,
+        147,
+        457,
+        175
+      ]
+    },
+    {
+      "label": "14",
+      "action": "stop",
+      "probability": 0.5217993855476379,
+      "relevance": 1.0,
+      "edge": [
+        "A0",
+        "A1"
+      ],
+      "along": 42.32435781446047,
+      "stamp": 11.2,
+      "box": [
+        433,
+        148,
+        458,
+        173
+      ]
+    },
+    {
+      "label": "1",
+      "action": "speed limit 30 km/h",
+      "probability": 0.6387566328048706,
+      "relevance": 1.0,
+      "edge": [
+        "A1",
+        "A2"
+      ],
+      "along": 11.43346921328263,
+      "stamp": 29.032,
+      "box": [
+        93,
+        66,
+        295,
+        269
+      ]
+    },
+    {
+      "label": "35",
+      "action": "only straight",
+      "probability": 0.9069622159004211,
+      "relevance": 1.0,
+      "edge": [
+        "A1",
+        "A2"
+      ],
+      "along": 25.094468365248026,
+      "stamp": 32.116,
+      "box": [
+        401,
+        141,
+        440,
+        182
+      ],
+      "allowed_turns": [
+        "straight"
+      ],
+      "turn_hypotheses": [
+        [
+          "35",
+          0.9069622159004211
+        ],
+        [
+          "33",
+          0.005445213755592704
+        ],
+        [
+          "18",
+          0.0033126502530649304
+        ],
+        [
+          "9",
+          0.0030960063450038433
+        ],
+        [
+          "21",
+          0.002682935679331422
+        ]
+      ]
+    },
+    {
+      "label": "35",
+      "action": "only straight",
+      "probability": 0.9001998007297516,
+      "relevance": 1.0,
+      "edge": [
+        "A1",
+        "A2"
+      ],
+      "along": 31.80961870924162,
+      "stamp": 32.956,
+      "box": [
+        388,
+        138,
+        435,
+        186
+      ],
+      "allowed_turns": [
+        "straight"
+      ],
+      "turn_hypotheses": [
+        [
+          "35",
+          0.9001998007297516
+        ],
+        [
+          "33",
+          0.005140386405400932
+        ],
+        [
+          "34",
+          0.0034835528349503875
+        ],
+        [
+          "9",
+          0.0034260707907378674
+        ],
+        [
+          "10",
+          0.0031904306961223483
+        ]
+      ]
+    },
+    {
+      "label": "14",
+      "action": "stop",
+      "probability": 0.5258815487225851,
+      "relevance": 1.0,
+      "edge": [
+        "A2",
+        "A3"
+      ],
+      "along": 32.742713408983356,
+      "stamp": 92.7,
+      "box": [
+        428,
+        147,
+        454,
+        174
+      ]
+    },
+    {
+      "label": "2",
+      "action": "speed limit 50 km/h",
+      "probability": 0.8761943280696869,
+      "relevance": 1.0,
+      "edge": [
+        "A3",
+        "B3"
+      ],
+      "along": 11.316273469060894,
+      "stamp": 113.868,
+      "box": [
+        149,
+        79,
+        328,
+        255
+      ]
+    },
+    {
+      "label": "38",
+      "action": "keep right",
+      "probability": 0.8784403800964355,
+      "relevance": 1.0,
+      "edge": [
+        "C3",
+        "D3"
+      ],
+      "along": 18.637475517233003,
+      "stamp": 139.952,
+      "box": [
+        392,
+        137,
+        439,
+        187
+      ]
+    },
+    {
+      "label": "0",
+      "action": "speed limit 20 km/h",
+      "probability": 0.858081579208374,
+      "relevance": 1.0,
+      "edge": [
+        "D3",
+        "D4"
+      ],
+      "along": 13.641872433405082,
+      "stamp": 161.456,
+      "box": [
+        219,
+        112,
+        325,
+        217
+      ]
+    }
+  ],
+  "local_bypass_frames": 0,
+  "frames": 298,
+  "duration_sim_s": 171.168,
+  "camera_command_p95_ms": 448.0000000000075,
+  "last_reason": "destination northeast reached"
+}

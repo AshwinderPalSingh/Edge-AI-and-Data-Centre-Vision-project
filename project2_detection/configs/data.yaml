@@ -1,0 +1,29 @@
+# Ultralytics dataset definition.
+#
+# NOTE: the notebook OVERWRITES this file after auto-detecting your dataset's
+# layout, so you normally do not need to edit it by hand. It is kept here so the
+# scripts can also be run standalone.
+#
+# Two layouts are supported:
+#   A) <path>/images/train/*.jpg  +  <path>/labels/train/*.txt
+#   B) <path>/train/images/*.jpg  +  <path>/train/labels/*.txt   (Roboflow)
+#
+# Each label line: <class_id> <x_center> <y_center> <width> <height>
+# with all four coordinates normalised to 0-1.
+
+path: /kaggle/input/construction-site-safety-image-dataset-roboflow/css-data
+train: train/images
+val: valid/images
+test: test/images
+
+names:
+  0: Hardhat
+  1: Mask
+  2: NO-Hardhat
+  3: NO-Mask
+  4: NO-Safety Vest
+  5: Person
+  6: Safety Cone
+  7: Safety Vest
+  8: machinery
+  9: vehicle

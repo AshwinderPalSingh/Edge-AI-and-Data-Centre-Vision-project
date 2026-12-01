@@ -1,0 +1,18 @@
+# Kaggle preinstalls torch, numpy, matplotlib, opencv and pyyaml.
+# Ultralytics must be installed in the notebook (the first cell does this).
+ultralytics>=8.0.200
+torch>=2.0.0
+numpy>=1.23.0
+pyyaml>=6.0
+matplotlib>=3.6.0
+opencv-python>=4.7.0
+
+# Export only
+onnx>=1.14.0
+onnxsim>=0.4.33
+onnxruntime>=1.15.0
+
+# Jetson runtime only (installed on-device, not on Kaggle):
+#   opencv-python   (prefer: sudo apt-get install python3-opencv)
+#   pycuda          (only when using the TensorRT backend)
+#   tensorrt        (ships with JetPack)

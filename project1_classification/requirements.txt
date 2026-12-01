@@ -1,0 +1,18 @@
+# Kaggle preinstalls torch, torchvision, numpy, matplotlib, scikit-learn and pyyaml.
+# These are the versions the code was written against.
+torch>=2.0.0
+torchvision>=0.15.0
+numpy>=1.23.0
+pyyaml>=6.0
+matplotlib>=3.6.0
+scikit-learn>=1.2.0
+pillow>=9.0.0
+
+# Export only
+onnx>=1.14.0
+onnxruntime>=1.15.0
+
+# Jetson runtime only (installed on-device, not on Kaggle):
+#   opencv-python   (prefer: sudo apt-get install python3-opencv)
+#   pycuda          (only when using the TensorRT backend)
+#   tensorrt        (ships with JetPack)

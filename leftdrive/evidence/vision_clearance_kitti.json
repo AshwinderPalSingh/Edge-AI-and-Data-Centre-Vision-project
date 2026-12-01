@@ -1,0 +1,45 @@
+{
+  "dataset": "KITTI Raw",
+  "camera": "image_02",
+  "drives": [
+    "0005",
+    "0011",
+    "0018"
+  ],
+  "stride": 4,
+  "bands": {
+    "8-20m occlusion=0": {
+      "total": 75,
+      "full": 72,
+      "with_crop": 72
+    },
+    "8-20m occlusion=1": {
+      "total": 24,
+      "full": 22,
+      "with_crop": 21
+    },
+    "20-40m occlusion=0": {
+      "total": 80,
+      "full": 79,
+      "with_crop": 79
+    },
+    "20-40m occlusion=1": {
+      "total": 90,
+      "full": 61,
+      "with_crop": 60
+    },
+    "40-70.1m occlusion=0": {
+      "total": 83,
+      "full": 43,
+      "with_crop": 73
+    },
+    "40-70.1m occlusion=1": {
+      "total": 51,
+      "full": 14,
+      "with_crop": 30
+    }
+  },
+  "frames": 158,
+  "vehicle_annotations": 403,
+  "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36"
+}

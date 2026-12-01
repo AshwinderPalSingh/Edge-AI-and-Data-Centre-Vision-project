@@ -1,0 +1,76 @@
+{
+  "competing-10-geometry": {
+    "rgb_sha256": "6353baf8b9bedad0382946be78ec5292fd726346bebfcd588fb56b55365d68d6",
+    "video_frame": 30,
+    "camera_stamp_s": 11.124,
+    "boxes": {
+      "applicable": [
+        427,
+        138,
+        475,
+        188
+      ],
+      "other_approach": [
+        392,
+        145,
+        423,
+        180
+      ]
+    },
+    "note": "Manually boxed visible sign faces in the original RGB frame."
+  },
+  "applicable_priority-10-geometry": {
+    "rgb_sha256": "9340fdd4433ed63e9f3472e68777ac8a53949b12f9f5b2c532b3bd2d0d279d41",
+    "video_frame": 26,
+    "camera_stamp_s": 11.4,
+    "boxes": {
+      "applicable": [
+        428,
+        139,
+        473,
+        186
+      ],
+      "other_approach": [
+        392,
+        145,
+        423,
+        180
+      ]
+    },
+    "note": "Manually boxed visible sign faces in the original RGB frame."
+  },
+  "irrelevant_priority-10-geometry": {
+    "rgb_sha256": "5d51daf254c422f103747730248955ddeb7fc03a72835cb0b08e56ee926009ac",
+    "video_frame": 25,
+    "camera_stamp_s": 12.66,
+    "boxes": {
+      "applicable": [
+        427,
+        138,
+        475,
+        188
+      ],
+      "other_approach": [
+        393,
+        145,
+        422,
+        178
+      ]
+    },
+    "note": "Manually boxed visible sign faces in the original RGB frame."
+  },
+  "occluded-11-geometry": {
+    "rgb_sha256": "51bfe9c39356a7c1749fc5bf513c0ec8506a92defa96add26d834e21f0028d9a",
+    "video_frame": 24,
+    "camera_stamp_s": 11.564,
+    "boxes": {
+      "applicable": [
+        263,
+        126,
+        340,
+        201
+      ]
+    },
+    "note": "Manually boxed visible sign faces in the original RGB frame."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "examples/speed_limit_20.png": {
+    "original_torch_idx": 0,
+    "exported_onnx_idx": 0,
+    "max_logit_difference": 2.0563602447509766e-06,
+    "raw_onnx_top_3": [
+      [
+        "0",
+        0.9446849822998047
+      ],
+      [
+        "8",
+        0.0022292258217930794
+      ],
+      [
+        "1",
+        0.001794150797650218
+      ]
+    ]
+  },
+  "notebooks/testpic.png": {
+    "original_torch_idx": 32,
+    "exported_onnx_idx": 32,
+    "max_logit_difference": 3.0100345611572266e-06,
+    "raw_onnx_top_3": [
+      [
+        "38",
+        0.3318345248699188
+      ],
+      [
+        "34",
+        0.1432114541530609
+      ],
+      [
+        "39",
+        0.03449852764606476
+      ]
+    ]
+  }
+}

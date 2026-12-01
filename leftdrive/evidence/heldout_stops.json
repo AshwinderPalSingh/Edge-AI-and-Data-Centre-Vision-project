@@ -1,0 +1,686 @@
+[
+  {
+    "run": "applicable_priority-10-geometry",
+    "method": "geometry",
+    "stops": [
+      {
+        "stamp": 54.5,
+        "duration_s": 1.0,
+        "reason": "goal",
+        "pose": [
+          -46.82894971277639,
+          57.41947451991717
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "applicable_priority-10-single",
+    "method": "single",
+    "stops": [
+      {
+        "stamp": 54.1,
+        "duration_s": 1.0,
+        "reason": "goal",
+        "pose": [
+          -46.824046561802994,
+          57.46055725398028
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "applicable_priority-10-temporal",
+    "method": "temporal",
+    "stops": [
+      {
+        "stamp": 53.8,
+        "duration_s": 0.9000000000000057,
+        "reason": "goal",
+        "pose": [
+          -46.819007897739716,
+          57.458999770717284
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "blocked-12-geometry",
+    "method": "geometry",
+    "stops": [
+      {
+        "stamp": 20.1,
+        "duration_s": 1.5999999999999979,
+        "reason": "STOP approach",
+        "pose": [
+          -16.920849498953206,
+          -9.785034839550319
+        ]
+      },
+      {
+        "stamp": 24.2,
+        "duration_s": 10.400000000000002,
+        "reason": "reported blockage",
+        "pose": [
+          -17.106579999387066,
+          -5.945586667091047
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "blocked-12-single",
+    "method": "single",
+    "stops": [
+      {
+        "stamp": 20.7,
+        "duration_s": 1.6000000000000014,
+        "reason": "STOP approach",
+        "pose": [
+          -16.937563355120204,
+          -9.837603357977597
+        ]
+      },
+      {
+        "stamp": 25.3,
+        "duration_s": 2.099999999999998,
+        "reason": "unrequired by scene",
+        "pose": [
+          -17.16973438688941,
+          -5.631646247701652
+        ]
+      },
+      {
+        "stamp": 28.3,
+        "duration_s": 10.499999999999996,
+        "reason": "reported blockage",
+        "pose": [
+          -17.374626082017198,
+          -5.058007491566953
+        ]
+      }
+    ],
+    "unrequired": 1
+  },
+  {
+    "run": "blocked-12-temporal",
+    "method": "temporal",
+    "stops": [
+      {
+        "stamp": 18.4,
+        "duration_s": 1.7000000000000028,
+        "reason": "STOP approach",
+        "pose": [
+          -16.99143742574029,
+          -10.38486677317591
+        ]
+      },
+      {
+        "stamp": 23.2,
+        "duration_s": 10.599999999999998,
+        "reason": "reported blockage",
+        "pose": [
+          -17.451174094648415,
+          -5.2490402522588155
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "clear-12-geometry",
+    "method": "geometry",
+    "stops": [
+      {
+        "stamp": 11.7,
+        "duration_s": 3.5,
+        "reason": "unrequired by scene",
+        "pose": [
+          -16.843289697032557,
+          -25.18023757986597
+        ]
+      },
+      {
+        "stamp": 28.2,
+        "duration_s": 1.4000000000000021,
+        "reason": "STOP approach",
+        "pose": [
+          -16.885162560710988,
+          -9.799320058062788
+        ]
+      },
+      {
+        "stamp": 67.5,
+        "duration_s": 1.2000000000000028,
+        "reason": "goal",
+        "pose": [
+          -46.773709539813,
+          57.4049348876149
+        ]
+      }
+    ],
+    "unrequired": 1
+  },
+  {
+    "run": "clear-12-single",
+    "method": "single",
+    "stops": [
+      {
+        "stamp": 12.3,
+        "duration_s": 3.5,
+        "reason": "unrequired by scene",
+        "pose": [
+          -17.475473346901072,
+          -20.924066950701537
+        ]
+      },
+      {
+        "stamp": 16.5,
+        "duration_s": 1.0,
+        "reason": "unrequired by scene",
+        "pose": [
+          -17.53095992424818,
+          -20.4910414255589
+        ]
+      },
+      {
+        "stamp": 25.0,
+        "duration_s": 1.3999999999999986,
+        "reason": "STOP approach",
+        "pose": [
+          -16.922458080617012,
+          -9.916539008728423
+        ]
+      },
+      {
+        "stamp": 64.3,
+        "duration_s": 1.1000000000000085,
+        "reason": "goal",
+        "pose": [
+          -46.785724557022746,
+          57.33110066591157
+        ]
+      }
+    ],
+    "unrequired": 2
+  },
+  {
+    "run": "clear-12-temporal",
+    "method": "temporal",
+    "stops": [
+      {
+        "stamp": 7.6,
+        "duration_s": 5.1,
+        "reason": "unrequired by scene",
+        "pose": [
+          -16.78678626155274,
+          -34.99861618731121
+        ]
+      },
+      {
+        "stamp": 28.9,
+        "duration_s": 1.9000000000000021,
+        "reason": "STOP approach",
+        "pose": [
+          -16.93741822606997,
+          -9.748328319427056
+        ]
+      },
+      {
+        "stamp": 69.1,
+        "duration_s": 0.9000000000000057,
+        "reason": "goal",
+        "pose": [
+          -46.678322516820764,
+          57.460896111994856
+        ]
+      }
+    ],
+    "unrequired": 1
+  },
+  {
+    "run": "competing-10-geometry",
+    "method": "geometry",
+    "stops": [
+      {
+        "stamp": 17.4,
+        "duration_s": 1.6000000000000014,
+        "reason": "STOP approach",
+        "pose": [
+          -16.973875080609382,
+          -10.01550206825207
+        ]
+      },
+      {
+        "stamp": 56.2,
+        "duration_s": 1.1999999999999957,
+        "reason": "goal",
+        "pose": [
+          -46.832438072664175,
+          57.266527207901724
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "competing-10-single",
+    "method": "single",
+    "stops": [
+      {
+        "stamp": 17.8,
+        "duration_s": 1.8000000000000007,
+        "reason": "STOP approach",
+        "pose": [
+          -16.964396637515016,
+          -10.0140561417555
+        ]
+      },
+      {
+        "stamp": 56.8,
+        "duration_s": 1.1000000000000014,
+        "reason": "goal",
+        "pose": [
+          -46.83062607298776,
+          57.34104381345823
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "competing-10-temporal",
+    "method": "temporal",
+    "stops": [
+      {
+        "stamp": 17.9,
+        "duration_s": 1.7000000000000028,
+        "reason": "STOP approach",
+        "pose": [
+          -16.946861489065267,
+          -9.991638232646553
+        ]
+      },
+      {
+        "stamp": 56.5,
+        "duration_s": 1.2000000000000028,
+        "reason": "goal",
+        "pose": [
+          -46.82235015854898,
+          57.30267073360315
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "detour-11-geometry",
+    "method": "geometry",
+    "stops": [
+      {
+        "stamp": 18.6,
+        "duration_s": 1.3999999999999986,
+        "reason": "STOP approach",
+        "pose": [
+          -16.94343817005316,
+          -9.74909420586705
+        ]
+      },
+      {
+        "stamp": 58.0,
+        "duration_s": 1.0,
+        "reason": "goal",
+        "pose": [
+          -46.8491578068805,
+          57.328540693315745
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "detour-11-single",
+    "method": "single",
+    "stops": [
+      {
+        "stamp": 18.0,
+        "duration_s": 1.5,
+        "reason": "STOP approach",
+        "pose": [
+          -16.908654349786786,
+          -9.753914160219361
+        ]
+      },
+      {
+        "stamp": 24.6,
+        "duration_s": 95.1,
+        "reason": "vehicle clearance",
+        "pose": [
+          -16.953790761571987,
+          -1.4384218785054068
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "detour-11-temporal",
+    "method": "temporal",
+    "stops": [
+      {
+        "stamp": 18.3,
+        "duration_s": 1.5,
+        "reason": "STOP approach",
+        "pose": [
+          -16.903239567641677,
+          -9.742909980589182
+        ]
+      },
+      {
+        "stamp": 58.2,
+        "duration_s": 1.0999999999999943,
+        "reason": "goal",
+        "pose": [
+          -46.84976235195755,
+          59.06830463225796
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "irrelevant_priority-10-geometry",
+    "method": "geometry",
+    "stops": [
+      {
+        "stamp": 19.2,
+        "duration_s": 1.6000000000000014,
+        "reason": "STOP approach",
+        "pose": [
+          -16.970213722285347,
+          -9.868252398927032
+        ]
+      },
+      {
+        "stamp": 57.6,
+        "duration_s": 1.1999999999999957,
+        "reason": "goal",
+        "pose": [
+          -46.82446822114889,
+          57.5623431197389
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "irrelevant_priority-10-single",
+    "method": "single",
+    "stops": [
+      {
+        "stamp": 54.8,
+        "duration_s": 1.0,
+        "reason": "goal",
+        "pose": [
+          -46.813147171487365,
+          57.31026746420701
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "irrelevant_priority-10-temporal",
+    "method": "temporal",
+    "stops": [
+      {
+        "stamp": 53.9,
+        "duration_s": 1.0,
+        "reason": "goal",
+        "pose": [
+          -46.81881914072861,
+          57.30857912152564
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "occluded-11-geometry",
+    "method": "geometry",
+    "stops": [
+      {
+        "stamp": 17.3,
+        "duration_s": 1.5,
+        "reason": "STOP approach",
+        "pose": [
+          -16.942995072408614,
+          -9.785240867770193
+        ]
+      },
+      {
+        "stamp": 55.7,
+        "duration_s": 1.0999999999999943,
+        "reason": "goal",
+        "pose": [
+          -46.8129960224615,
+          57.314251280606264
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "occluded-11-single",
+    "method": "single",
+    "stops": [
+      {
+        "stamp": 18.2,
+        "duration_s": 1.5,
+        "reason": "STOP approach",
+        "pose": [
+          -16.951564707863472,
+          -9.606947866777416
+        ]
+      },
+      {
+        "stamp": 56.8,
+        "duration_s": 1.0,
+        "reason": "goal",
+        "pose": [
+          -46.81248674633964,
+          57.44479220166166
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "occluded-11-temporal",
+    "method": "temporal",
+    "stops": [
+      {
+        "stamp": 18.3,
+        "duration_s": 1.5,
+        "reason": "STOP approach",
+        "pose": [
+          -16.92911086346208,
+          -9.772356795217858
+        ]
+      },
+      {
+        "stamp": 56.6,
+        "duration_s": 1.1000000000000014,
+        "reason": "goal",
+        "pose": [
+          -46.80605272257016,
+          57.50508423155662
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "queue-12-geometry",
+    "method": "geometry",
+    "stops": [
+      {
+        "stamp": 12.3,
+        "duration_s": 4.599999999999998,
+        "reason": "vehicle clearance",
+        "pose": [
+          -16.516423701041507,
+          -29.340099953933557
+        ]
+      },
+      {
+        "stamp": 33.5,
+        "duration_s": 87.0,
+        "reason": "STOP approach",
+        "pose": [
+          -16.846503900168315,
+          -8.968983581170939
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "queue-12-single",
+    "method": "single",
+    "stops": [
+      {
+        "stamp": 11.1,
+        "duration_s": 4.4,
+        "reason": "vehicle clearance",
+        "pose": [
+          -16.48446247109303,
+          -29.387297322135666
+        ]
+      },
+      {
+        "stamp": 32.9,
+        "duration_s": 86.4,
+        "reason": "STOP approach",
+        "pose": [
+          -16.90620190068615,
+          -10.383370705709618
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "queue-12-temporal",
+    "method": "temporal",
+    "stops": [
+      {
+        "stamp": 12.0,
+        "duration_s": 4.899999999999999,
+        "reason": "vehicle clearance",
+        "pose": [
+          -16.483234973330447,
+          -29.364506983107756
+        ]
+      },
+      {
+        "stamp": 34.1,
+        "duration_s": 86.19999999999999,
+        "reason": "unrequired by scene",
+        "pose": [
+          -16.650718871004646,
+          -8.365760690514502
+        ]
+      }
+    ],
+    "unrequired": 1
+  },
+  {
+    "run": "slow-11-geometry",
+    "method": "geometry",
+    "stops": [
+      {
+        "stamp": 21.5,
+        "duration_s": 1.5,
+        "reason": "STOP approach",
+        "pose": [
+          -16.946484099006348,
+          -9.796310687742215
+        ]
+      },
+      {
+        "stamp": 77.7,
+        "duration_s": 1.0999999999999943,
+        "reason": "goal",
+        "pose": [
+          -46.815107852758615,
+          57.29446050444338
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "slow-11-single",
+    "method": "single",
+    "stops": [
+      {
+        "stamp": 21.1,
+        "duration_s": 1.6999999999999993,
+        "reason": "STOP approach",
+        "pose": [
+          -16.913654303772503,
+          -10.090037905093281
+        ]
+      },
+      {
+        "stamp": 79.6,
+        "duration_s": 1.2000000000000028,
+        "reason": "goal",
+        "pose": [
+          -46.793455291103314,
+          57.08175984858141
+        ]
+      }
+    ],
+    "unrequired": 0
+  },
+  {
+    "run": "slow-11-temporal",
+    "method": "temporal",
+    "stops": [
+      {
+        "stamp": 21.7,
+        "duration_s": 1.6000000000000014,
+        "reason": "STOP approach",
+        "pose": [
+          -16.908360063443677,
+          -9.937067075643943
+        ]
+      },
+      {
+        "stamp": 71.2,
+        "duration_s": 1.0,
+        "reason": "unrequired by scene",
+        "pose": [
+          -45.65403685404399,
+          44.67259115509983
+        ]
+      },
+      {
+        "stamp": 80.2,
+        "duration_s": 1.0,
+        "reason": "goal",
+        "pose": [
+          -46.864719156260335,
+          57.23870595924251
+        ]
+      }
+    ],
+    "unrequired": 1
+  }
+]

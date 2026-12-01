@@ -1,0 +1,50 @@
+{
+  "window_sim_s": [
+    15.0,
+    395.0
+  ],
+  "map": "city_rover",
+  "ego_present": false,
+  "actors": {
+    "traffic_cross_town": {
+      "travel_m": 1192.61,
+      "travel_after_300s_m": 265.6,
+      "longest_sampled_stationary_s": 15.2
+    },
+    "traffic_east_local": {
+      "travel_m": 1336.16,
+      "travel_after_300s_m": 327.26,
+      "longest_sampled_stationary_s": 14.5
+    },
+    "traffic_market_local": {
+      "travel_m": 1190.68,
+      "travel_after_300s_m": 287.31,
+      "longest_sampled_stationary_s": 13.3
+    },
+    "traffic_moving_lead": {
+      "travel_m": 1096.48,
+      "travel_after_300s_m": 278.36,
+      "longest_sampled_stationary_s": 12.8
+    },
+    "traffic_north_service": {
+      "travel_m": 1092.62,
+      "travel_after_300s_m": 249.14,
+      "longest_sampled_stationary_s": 8.6
+    },
+    "traffic_northwest": {
+      "travel_m": 1421.83,
+      "travel_after_300s_m": 355.96,
+      "longest_sampled_stationary_s": 0.1
+    },
+    "traffic_south_loop": {
+      "travel_m": 1248.73,
+      "travel_after_300s_m": 287.9,
+      "longest_sampled_stationary_s": 17.6
+    },
+    "traffic_west_perimeter": {
+      "travel_m": 1224.58,
+      "travel_after_300s_m": 320.33,
+      "longest_sampled_stationary_s": 7.0
+    }
+  }
+}

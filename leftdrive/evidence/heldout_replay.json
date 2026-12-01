@@ -1,0 +1,962 @@
+[
+  {
+    "scenario": "applicable_priority",
+    "seed": 10,
+    "decision_opportunities": 1,
+    "applicable_visible_frames": 18,
+    "crop_metrics": {
+      "applicable": {
+        "visible": 18,
+        "proposed": 18,
+        "correct_crop_label": 18,
+        "ever_proposed": true
+      },
+      "other_approach": {
+        "visible": 19,
+        "proposed": 15,
+        "correct_crop_label": 13,
+        "ever_proposed": true
+      }
+    },
+    "expected_action": "priority",
+    "methods": {
+      "single": {
+        "committed": {
+          "track": 1,
+          "label": "12",
+          "probability": 0.833711564540863,
+          "relevance": 0.8006633876090957,
+          "offset": 1.8677117428465984,
+          "box": [
+            427,
+            138,
+            474,
+            187
+          ],
+          "xy": [
+            9.965780913249356,
+            0.7199999999999999
+          ],
+          "source": "size",
+          "frames": 5,
+          "relevant": true,
+          "action": "priority",
+          "stamp": 11.4,
+          "gate": 12.712354261092385
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      },
+      "temporal": {
+        "committed": {
+          "track": 1,
+          "label": "12",
+          "probability": 0.8358233809471131,
+          "relevance": 0.8006633876090957,
+          "offset": 1.8677117428465984,
+          "box": [
+            427,
+            138,
+            474,
+            187
+          ],
+          "xy": [
+            9.965780913249356,
+            0.7199999999999999
+          ],
+          "source": "size",
+          "frames": 5,
+          "relevant": true,
+          "action": "priority",
+          "stamp": 11.4,
+          "gate": 12.712354261092385
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      },
+      "geometry": {
+        "committed": {
+          "track": 1,
+          "label": "12",
+          "probability": 0.8358233809471131,
+          "relevance": 0.8006633876090957,
+          "offset": 1.8677117428465984,
+          "box": [
+            427,
+            138,
+            474,
+            187
+          ],
+          "xy": [
+            9.965780913249356,
+            0.7199999999999999
+          ],
+          "source": "size",
+          "frames": 5,
+          "relevant": true,
+          "action": "priority",
+          "stamp": 11.4,
+          "gate": 12.712354261092385
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      }
+    }
+  },
+  {
+    "scenario": "blocked",
+    "seed": 12,
+    "decision_opportunities": 1,
+    "applicable_visible_frames": 16,
+    "crop_metrics": {
+      "applicable": {
+        "visible": 16,
+        "proposed": 16,
+        "correct_crop_label": 16,
+        "ever_proposed": true
+      }
+    },
+    "expected_action": "stop",
+    "methods": {
+      "single": {
+        "committed": {
+          "track": 0,
+          "label": "14",
+          "probability": 0.7290580868721008,
+          "relevance": 0.7594943344460819,
+          "offset": 1.8225106052544997,
+          "box": [
+            398,
+            131,
+            460,
+            195
+          ],
+          "xy": [
+            8.689817427707798,
+            1.03
+          ],
+          "source": "size",
+          "frames": 7,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 13.752,
+          "gate": 12.328957559729568
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      },
+      "temporal": {
+        "committed": {
+          "track": 0,
+          "label": "14",
+          "probability": 0.6814648509025574,
+          "relevance": 0.7594943344460819,
+          "offset": 1.8225106052544997,
+          "box": [
+            398,
+            131,
+            460,
+            195
+          ],
+          "xy": [
+            8.689817427707798,
+            1.03
+          ],
+          "source": "size",
+          "frames": 7,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 13.752,
+          "gate": 12.328957559729568
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      },
+      "geometry": {
+        "committed": {
+          "track": 0,
+          "label": "14",
+          "probability": 0.6814648509025574,
+          "relevance": 0.7594943344460819,
+          "offset": 1.8225106052544997,
+          "box": [
+            398,
+            131,
+            460,
+            195
+          ],
+          "xy": [
+            8.689817427707798,
+            1.03
+          ],
+          "source": "size",
+          "frames": 7,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 13.752,
+          "gate": 12.328957559729568
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      }
+    }
+  },
+  {
+    "scenario": "clear",
+    "seed": 12,
+    "decision_opportunities": 1,
+    "applicable_visible_frames": 16,
+    "crop_metrics": {
+      "applicable": {
+        "visible": 16,
+        "proposed": 16,
+        "correct_crop_label": 16,
+        "ever_proposed": true
+      }
+    },
+    "expected_action": "stop",
+    "methods": {
+      "single": {
+        "committed": {
+          "track": 0,
+          "label": "14",
+          "probability": 0.7553417682647705,
+          "relevance": 0.7163845380515728,
+          "offset": 1.8449984975851423,
+          "box": [
+            398,
+            131,
+            460,
+            195
+          ],
+          "xy": [
+            8.689817427707798,
+            1.03
+          ],
+          "source": "size",
+          "frames": 8,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 21.976,
+          "gate": 12.279907832636551
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      },
+      "temporal": {
+        "committed": {
+          "track": 0,
+          "label": "14",
+          "probability": 0.687121257185936,
+          "relevance": 0.7163845380515728,
+          "offset": 1.8449984975851423,
+          "box": [
+            398,
+            131,
+            460,
+            195
+          ],
+          "xy": [
+            8.689817427707798,
+            1.03
+          ],
+          "source": "size",
+          "frames": 8,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 21.976,
+          "gate": 12.279907832636551
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      },
+      "geometry": {
+        "committed": {
+          "track": 0,
+          "label": "14",
+          "probability": 0.687121257185936,
+          "relevance": 0.7163845380515728,
+          "offset": 1.8449984975851423,
+          "box": [
+            398,
+            131,
+            460,
+            195
+          ],
+          "xy": [
+            8.689817427707798,
+            1.03
+          ],
+          "source": "size",
+          "frames": 8,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 21.976,
+          "gate": 12.279907832636551
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      }
+    }
+  },
+  {
+    "scenario": "competing",
+    "seed": 10,
+    "decision_opportunities": 1,
+    "applicable_visible_frames": 20,
+    "crop_metrics": {
+      "applicable": {
+        "visible": 20,
+        "proposed": 20,
+        "correct_crop_label": 20,
+        "ever_proposed": true
+      },
+      "other_approach": {
+        "visible": 24,
+        "proposed": 19,
+        "correct_crop_label": 19,
+        "ever_proposed": true
+      }
+    },
+    "expected_action": "stop",
+    "methods": {
+      "single": {
+        "committed": {
+          "track": 0,
+          "label": "14",
+          "probability": 0.7004415988922119,
+          "relevance": 0.01125783352434024,
+          "offset": 4.048336621334138,
+          "box": [
+            390,
+            142,
+            426,
+            181
+          ],
+          "xy": [
+            13.01162923357437,
+            2.432258064516129
+          ],
+          "source": "size",
+          "frames": 8,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 11.124,
+          "gate": 12.631543317180144
+        },
+        "assigned_approach": "other_approach",
+        "wrong_action": 0,
+        "missed_applicable": 1,
+        "wrong_association": 1
+      },
+      "temporal": {
+        "committed": {
+          "track": 1,
+          "label": "14",
+          "probability": 0.6697296649217606,
+          "relevance": 0.6777174365949322,
+          "offset": 1.625742631754347,
+          "box": [
+            423,
+            134,
+            478,
+            191
+          ],
+          "xy": [
+            8.92557936010488,
+            0.6236250016402423
+          ],
+          "source": "post",
+          "frames": 8,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 11.124,
+          "gate": 12.631543317180144
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      },
+      "geometry": {
+        "committed": {
+          "track": 1,
+          "label": "14",
+          "probability": 0.6697296649217606,
+          "relevance": 0.6777174365949322,
+          "offset": 1.625742631754347,
+          "box": [
+            423,
+            134,
+            478,
+            191
+          ],
+          "xy": [
+            8.92557936010488,
+            0.6236250016402423
+          ],
+          "source": "post",
+          "frames": 8,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 11.124,
+          "gate": 12.631543317180144
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      }
+    }
+  },
+  {
+    "scenario": "detour",
+    "seed": 11,
+    "decision_opportunities": 1,
+    "applicable_visible_frames": 9,
+    "crop_metrics": {
+      "applicable": {
+        "visible": 9,
+        "proposed": 9,
+        "correct_crop_label": 9,
+        "ever_proposed": true
+      }
+    },
+    "expected_action": "stop",
+    "methods": {
+      "single": {
+        "committed": {
+          "track": 0,
+          "label": "14",
+          "probability": 0.742656409740448,
+          "relevance": 0.9473268176282411,
+          "offset": 2.13296674883527,
+          "box": [
+            263,
+            124,
+            345,
+            204
+          ],
+          "xy": [
+            7.3365228218303855,
+            2.7812121212121212
+          ],
+          "source": "size",
+          "frames": 4,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 12.596,
+          "gate": 12.4836909843475
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      },
+      "temporal": {
+        "committed": {
+          "track": 0,
+          "label": "14",
+          "probability": 0.744055762887001,
+          "relevance": 0.9473268176282411,
+          "offset": 2.13296674883527,
+          "box": [
+            263,
+            124,
+            345,
+            204
+          ],
+          "xy": [
+            7.3365228218303855,
+            2.7812121212121212
+          ],
+          "source": "size",
+          "frames": 4,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 12.596,
+          "gate": 12.4836909843475
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      },
+      "geometry": {
+        "committed": {
+          "track": 0,
+          "label": "14",
+          "probability": 0.744055762887001,
+          "relevance": 0.9473268176282411,
+          "offset": 2.13296674883527,
+          "box": [
+            263,
+            124,
+            345,
+            204
+          ],
+          "xy": [
+            7.3365228218303855,
+            2.7812121212121212
+          ],
+          "source": "size",
+          "frames": 4,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 12.596,
+          "gate": 12.4836909843475
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      }
+    }
+  },
+  {
+    "scenario": "irrelevant_priority",
+    "seed": 10,
+    "decision_opportunities": 1,
+    "applicable_visible_frames": 16,
+    "crop_metrics": {
+      "applicable": {
+        "visible": 16,
+        "proposed": 16,
+        "correct_crop_label": 16,
+        "ever_proposed": true
+      },
+      "other_approach": {
+        "visible": 19,
+        "proposed": 14,
+        "correct_crop_label": 14,
+        "ever_proposed": true
+      }
+    },
+    "expected_action": "stop",
+    "methods": {
+      "single": {
+        "committed": {
+          "track": 0,
+          "label": "12",
+          "probability": 0.7866212129592896,
+          "relevance": 0.001954145286430935,
+          "offset": 4.261043090497732,
+          "box": [
+            391,
+            145,
+            423,
+            179
+          ],
+          "xy": [
+            13.474680498488645,
+            2.5725
+          ],
+          "source": "size",
+          "frames": 6,
+          "relevant": true,
+          "action": "priority",
+          "stamp": 12.66,
+          "gate": 12.607536505829398
+        },
+        "assigned_approach": "other_approach",
+        "wrong_action": 1,
+        "missed_applicable": 1,
+        "wrong_association": 1
+      },
+      "temporal": {
+        "committed": {
+          "track": 0,
+          "label": "12",
+          "probability": 0.8131624360879263,
+          "relevance": 0.001954145286430935,
+          "offset": 4.261043090497732,
+          "box": [
+            391,
+            145,
+            423,
+            179
+          ],
+          "xy": [
+            13.474680498488645,
+            2.5725
+          ],
+          "source": "size",
+          "frames": 6,
+          "relevant": true,
+          "action": "priority",
+          "stamp": 12.66,
+          "gate": 12.607536505829398
+        },
+        "assigned_approach": "other_approach",
+        "wrong_action": 1,
+        "missed_applicable": 1,
+        "wrong_association": 1
+      },
+      "geometry": {
+        "committed": {
+          "track": 1,
+          "label": "14",
+          "probability": 0.6670555373032888,
+          "relevance": 0.7316527793311439,
+          "offset": 1.840011691550134,
+          "box": [
+            423,
+            134,
+            478,
+            191
+          ],
+          "xy": [
+            9.682233472017899,
+            0.6933333333333334
+          ],
+          "source": "size",
+          "frames": 6,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 12.66,
+          "gate": 12.607536505829398
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      }
+    }
+  },
+  {
+    "scenario": "occluded",
+    "seed": 11,
+    "decision_opportunities": 1,
+    "applicable_visible_frames": 10,
+    "crop_metrics": {
+      "applicable": {
+        "visible": 10,
+        "proposed": 10,
+        "correct_crop_label": 10,
+        "ever_proposed": true
+      },
+      "other_approach": {
+        "visible": 18,
+        "proposed": 14,
+        "correct_crop_label": 13,
+        "ever_proposed": true
+      }
+    },
+    "expected_action": "stop",
+    "methods": {
+      "single": {
+        "committed": {
+          "track": 0,
+          "label": "14",
+          "probability": 0.765264630317688,
+          "relevance": 0.8861687868079158,
+          "offset": 2.1237580606705495,
+          "box": [
+            259,
+            122,
+            344,
+            205
+          ],
+          "xy": [
+            7.117978351316021,
+            2.6979710144927536
+          ],
+          "source": "size",
+          "frames": 5,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 11.564,
+          "gate": 12.197640925001652
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      },
+      "temporal": {
+        "committed": {
+          "track": 0,
+          "label": "14",
+          "probability": 0.7596309661865235,
+          "relevance": 0.8861687868079158,
+          "offset": 2.1237580606705495,
+          "box": [
+            259,
+            122,
+            344,
+            205
+          ],
+          "xy": [
+            7.117978351316021,
+            2.6979710144927536
+          ],
+          "source": "size",
+          "frames": 5,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 11.564,
+          "gate": 12.197640925001652
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      },
+      "geometry": {
+        "committed": {
+          "track": 0,
+          "label": "14",
+          "probability": 0.7596309661865235,
+          "relevance": 0.8861687868079158,
+          "offset": 2.1237580606705495,
+          "box": [
+            259,
+            122,
+            344,
+            205
+          ],
+          "xy": [
+            7.117978351316021,
+            2.6979710144927536
+          ],
+          "source": "size",
+          "frames": 5,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 11.564,
+          "gate": 12.197640925001652
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      }
+    }
+  },
+  {
+    "scenario": "queue",
+    "seed": 12,
+    "decision_opportunities": 1,
+    "applicable_visible_frames": 17,
+    "crop_metrics": {
+      "applicable": {
+        "visible": 17,
+        "proposed": 17,
+        "correct_crop_label": 17,
+        "ever_proposed": true
+      }
+    },
+    "expected_action": "stop",
+    "methods": {
+      "single": {
+        "committed": {
+          "track": 0,
+          "label": "14",
+          "probability": 0.7603371739387512,
+          "relevance": 0.7655464589678925,
+          "offset": 1.8304195456042767,
+          "box": [
+            396,
+            131,
+            457,
+            194
+          ],
+          "xy": [
+            8.814911887074617,
+            1.1011764705882354
+          ],
+          "source": "size",
+          "frames": 8,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 25.68,
+          "gate": 12.3453302077582
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      },
+      "temporal": {
+        "committed": {
+          "track": 0,
+          "label": "14",
+          "probability": 0.6910720020532608,
+          "relevance": 0.7655464589678925,
+          "offset": 1.8304195456042767,
+          "box": [
+            396,
+            131,
+            457,
+            194
+          ],
+          "xy": [
+            8.814911887074617,
+            1.1011764705882354
+          ],
+          "source": "size",
+          "frames": 8,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 25.68,
+          "gate": 12.3453302077582
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      },
+      "geometry": {
+        "committed": {
+          "track": 0,
+          "label": "14",
+          "probability": 0.6910720020532608,
+          "relevance": 0.7655464589678925,
+          "offset": 1.8304195456042767,
+          "box": [
+            396,
+            131,
+            457,
+            194
+          ],
+          "xy": [
+            8.814911887074617,
+            1.1011764705882354
+          ],
+          "source": "size",
+          "frames": 8,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 25.68,
+          "gate": 12.3453302077582
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      }
+    }
+  },
+  {
+    "scenario": "slow",
+    "seed": 11,
+    "decision_opportunities": 1,
+    "applicable_visible_frames": 10,
+    "crop_metrics": {
+      "applicable": {
+        "visible": 10,
+        "proposed": 10,
+        "correct_crop_label": 10,
+        "ever_proposed": true
+      }
+    },
+    "expected_action": "stop",
+    "methods": {
+      "single": {
+        "committed": {
+          "track": 0,
+          "label": "14",
+          "probability": 0.7185363173484802,
+          "relevance": 0.8842370244325485,
+          "offset": 2.128931178910582,
+          "box": [
+            266,
+            124,
+            348,
+            204
+          ],
+          "xy": [
+            7.3365228218303855,
+            2.733939393939394
+          ],
+          "source": "size",
+          "frames": 6,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 14.564,
+          "gate": 12.520117242484496
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      },
+      "temporal": {
+        "committed": {
+          "track": 0,
+          "label": "14",
+          "probability": 0.7366092701752981,
+          "relevance": 0.8842370244325485,
+          "offset": 2.128931178910582,
+          "box": [
+            266,
+            124,
+            348,
+            204
+          ],
+          "xy": [
+            7.3365228218303855,
+            2.733939393939394
+          ],
+          "source": "size",
+          "frames": 6,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 14.564,
+          "gate": 12.520117242484496
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      },
+      "geometry": {
+        "committed": {
+          "track": 0,
+          "label": "14",
+          "probability": 0.7366092701752981,
+          "relevance": 0.8842370244325485,
+          "offset": 2.128931178910582,
+          "box": [
+            266,
+            124,
+            348,
+            204
+          ],
+          "xy": [
+            7.3365228218303855,
+            2.733939393939394
+          ],
+          "source": "size",
+          "frames": 6,
+          "relevant": true,
+          "action": "stop",
+          "stamp": 14.564,
+          "gate": 12.520117242484496
+        },
+        "assigned_approach": "applicable",
+        "wrong_action": 0,
+        "missed_applicable": 0,
+        "wrong_association": 0
+      }
+    }
+  }
+]

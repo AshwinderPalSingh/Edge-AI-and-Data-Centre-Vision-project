@@ -1,0 +1,72 @@
+{
+  "scenario": "blocked",
+  "seed": 12,
+  "method": "geometry",
+  "frames": 59,
+  "duration_sim_s": 17.0,
+  "goal": false,
+  "controlled_stop": true,
+  "reported": "blocked",
+  "settled": true,
+  "goal_distance_m": 74.58252950821145,
+  "final_pose": [
+    -16.99042897054826,
+    -10.453154342879724,
+    1.507005653774435
+  ],
+  "decision_opportunities": 1,
+  "expected_sign_action": "stop",
+  "committed_sign": {
+    "track": 0,
+    "label": "14",
+    "probability": 0.6886705756187439,
+    "relevance": 0.7798028892949851,
+    "offset": 1.794165395924325,
+    "box": [
+      406,
+      132,
+      464,
+      193
+    ],
+    "xy": [
+      9.080418494710315,
+      0.9657142857142856
+    ],
+    "source": "size",
+    "frames": 5,
+    "relevant": true,
+    "action": "stop",
+    "stamp": 12.96,
+    "gate": 12.756511103486652
+  },
+  "wrong_sign_action": 0,
+  "missed_applicable": 0,
+  "stop_line_served": true,
+  "stop_line_crossed": false,
+  "sign_execution_error": 0,
+  "unnecessary_stop": 0,
+  "total_stops": 1,
+  "collisions": 0,
+  "collision_actors": [],
+  "departure_events": 0,
+  "min_gap_m": 8.554575928948651,
+  "seconds_below_following_gap": 0.0,
+  "range_pairs": 1,
+  "range_bias_m": 1.1121945157592315,
+  "range_mae_m": 1.1121945157592315,
+  "route": "entry",
+  "detour_success": false,
+  "last_reason": "north and west corridors visibly blocked",
+  "camera_command_sim_ms": {
+    "p50": 307.99999999999983,
+    "p95": 375.5999999999996
+  },
+  "after_image_receive_ms": {
+    "p50": 301.637799,
+    "p95": 326.9390683
+  },
+  "traffic_ms": {
+    "p50": 254.18829199952597,
+    "p95": 273.3211818005657
+  }
+}

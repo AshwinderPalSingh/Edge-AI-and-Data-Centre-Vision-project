@@ -1,0 +1,6 @@
+{
+  "remained_in_left_lane_until_oncoming_cleared": true,
+  "sim_s_of_first_opposing_lane_sample": 18.8,
+  "oncoming_car_distance_behind_at_first_opposing_lane_sample_m": 36.636,
+  "minimum_sampled_centre_separation_m": 3.689
+}

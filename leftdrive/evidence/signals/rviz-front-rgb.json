@@ -1,0 +1,7 @@
+{
+  "frames": 48,
+  "different_frames": 48,
+  "sim_capture_span_s": 3.916,
+  "effective_wall_hz": 12.04,
+  "monotonic_camera_stamps": true
+}

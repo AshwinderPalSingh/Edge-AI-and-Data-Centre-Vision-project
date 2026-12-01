@@ -1,0 +1,36 @@
+{
+  "traffic_physics_update_hz": 250,
+  "pose_sampling_window_sim_s": [
+    8,
+    18
+  ],
+  "cruise_sample_results": [
+    {
+      "actor": "traffic_cross_town",
+      "consecutive_position_changes": 190,
+      "largest_sample_step_m": 0.1768
+    },
+    {
+      "actor": "traffic_north_service",
+      "consecutive_position_changes": 190,
+      "largest_sample_step_m": 0.1664
+    }
+  ],
+  "sign_count": 92,
+  "directed_edges_with_speed_sign": 62,
+  "scenario_sign_counts_by_project_one_id": {
+    "0": 21,
+    "14": 7,
+    "1": 20,
+    "12": 2,
+    "13": 7,
+    "2": 21,
+    "34": 1,
+    "35": 2,
+    "17": 1,
+    "36": 1,
+    "38": 2,
+    "25": 4,
+    "39": 3
+  }
+}

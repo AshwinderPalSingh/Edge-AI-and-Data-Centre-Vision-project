@@ -1,0 +1,13 @@
+{
+  "forced_command_mps": 3.0,
+  "parked_actor_x_m": 8.0,
+  "event_names": [
+    "traffic_parked_probe",
+    "traffic_parked_probe",
+    "traffic_parked_probe",
+    "traffic_parked_probe",
+    "traffic_parked_probe"
+  ],
+  "farthest_ego_origin_x_m": 4.033548900000053,
+  "passed": true
+}

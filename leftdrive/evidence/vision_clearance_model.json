@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "features": [
+    "visible_pixels",
+    "exposed_fraction",
+    "crop",
+    "width_pixels"
+  ],
+  "coefficients": [
+    -8.180704264771203,
+    1.5042093679353223,
+    -1.4293638662330808,
+    1.2342555278096972,
+    6.478646206315993
+  ],
+  "threshold": 0.6195432544283075,
+  "fit_rows": 396,
+  "region_fit_rows": 1542,
+  "region_features": [
+    "geometric",
+    "single",
+    "reach_m",
+    "rgb_age_s",
+    "temporal"
+  ],
+  "region_coefficients": [
+    -0.5770804707666148,
+    0.00938913851744978,
+    -0.5630925176141935,
+    0.07358012126958322,
+    0.01848141130602346,
+    1.0424152027741391
+  ],
+  "baseline_coefficients": [
+    -0.45613006539303685,
+    0.04392772614170485,
+    -0.39485073216778854,
+    0.024212840873170702,
+    -0.0443056772624234
+  ],
+  "weights_sha256": "f59b3d833e2ff32e194b5bb8e08d211dc7c5bdf144b90d2c8412c47ccfc83b36",
+  "fit_streets": [
+    "A0-A1",
+    "B1-C1",
+    "D0-C0"
+  ],
+  "calibration_streets": [
+    "B2-C2",
+    "D4-C4"
+  ],
+  "test_streets": [
+    "C1-D1",
+    "C3-D3",
+    "C4-C3"
+  ]
+}

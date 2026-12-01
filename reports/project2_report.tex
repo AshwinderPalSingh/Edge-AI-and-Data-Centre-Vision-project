@@ -1,0 +1,728 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{subcaption}
+
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}
+\newcommand{\fillin}{\textcolor{gray}{\rule{2cm}{0.4pt}}}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  frame=single,
+  breaklines=true,
+  showstringspaces=false
+}
+
+\graphicspath{{figures/p2/}}
+
+\title{\textbf{Project 2: Real-Time PPE Detection using YOLOv8}\\
+       \large Edge AI and Data Centre Vision --- Course Project}
+\author{Ashwinder}
+\date{\fillin}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+This project builds a real-time construction-site safety monitor using
+YOLOv8-nano and prepares it for deployment on an NVIDIA Jetson edge device. The
+model detects ten classes of personal protective equipment and site objects
+across 2{,}801 annotated images, reaching \textbf{mAP@0.5 of 0.806} on the
+validation split and \textbf{0.759} on a held-out test split, at
+\textbf{7.3\,ms per frame (137 FPS)} on a Tesla T4. Training for 100 epochs
+rather than 50 improved test mAP@0.5 by 3.9 points and test recall by 5.4
+points. The model is exported to ONNX with postprocessing deliberately kept
+outside the graph, so detection thresholds remain tunable on the device without
+re-exporting.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section{Introduction}
+
+\subsection{Problem Statement}
+Construction sites require workers to wear personal protective equipment. A
+camera-based safety monitor must, for every frame, locate each person and
+determine whether they are wearing a hardhat, a mask and a safety vest --- and
+flag those who are not. It must also recognise site hazards such as machinery,
+vehicles and safety cones. To be useful the system must run live on hardware
+mounted at the site, not in a datacentre.
+
+\subsection{Why Detection Rather than Classification}
+Classification answers \emph{what is in this image}. It assumes one dominant
+subject and returns a single label. This task needs more:
+
+\begin{itemize}
+  \item A single frame contains many workers and objects, each needing its own label.
+  \item The \emph{position} of each object matters --- a supervisor must know
+        \emph{which} worker is non-compliant, not merely that someone is.
+  \item The number of objects varies from frame to frame.
+\end{itemize}
+
+\noindent
+A classifier cannot express any of these. Detection instead returns a
+variable-length list of tuples, each holding a box, a class and a confidence
+score, which is exactly the required output. In this dataset a single validation
+image contains up to several dozen annotated objects.
+
+\subsection{Objectives}
+\begin{enumerate}
+  \item Train an object detector capable of real-time inference.
+  \item Evaluate with mAP, per-class AP, and precision/recall.
+  \item Export to ONNX and document a reproducible Jetson deployment path.
+  \item Confirm the frame rate is adequate for live video on the target device.
+\end{enumerate}
+
+%=====================================================================
+\section{Background: How YOLO Works}
+
+\subsection{Single-Stage vs Two-Stage Detection}
+Two-stage detectors (Faster R-CNN and relatives) first propose candidate regions,
+then classify each one. They are accurate but slow, because the second stage runs
+once per proposal.
+
+Single-stage detectors such as YOLO predict boxes and class scores for the whole
+image in one forward pass. That single pass is what makes real-time edge
+inference feasible, and it is why YOLO is the right family for this project.
+
+\subsection{Anchor-Free Prediction}
+YOLOv8 is \emph{anchor-free}: rather than refining a fixed set of predefined box
+shapes, it predicts the distance from each feature-map location to the four edges
+of the object it is responsible for. This removes the anchor hyperparameters that
+older YOLO versions required to be tuned per dataset.
+
+\subsection{Non-Maximum Suppression}
+A single object usually triggers several overlapping predictions. NMS resolves
+this: predictions are sorted by confidence, the highest is kept, and any
+remaining box overlapping it by more than an IoU threshold is discarded. The
+process repeats for each class independently.
+
+\begin{equation}
+\text{IoU}(A, B) = \frac{|A \cap B|}{|A \cup B|}
+\end{equation}
+
+\noindent
+\textbf{Design decision.} In this project NMS is kept \emph{outside} the exported
+graph and implemented in the deployment script. This keeps the ONNX graph simple
+and portable across runtimes and --- more usefully --- lets confidence and IoU
+thresholds be changed on the device without re-exporting the model. Given that
+the model's dominant failure mode turns out to be missed detections
+(Section~\ref{sec:confusion}), the ability to lower the threshold in the field is
+directly valuable.
+
+%=====================================================================
+\section{Dataset}
+
+\subsection{Description}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Property} & \textbf{Value} \\
+\midrule
+Dataset name      & Construction Site Safety Image Dataset (Roboflow) \\
+Source            & Kaggle (\texttt{snehilsanyal/construction-site-safety-\dots}) \\
+Number of classes & 10 \\
+Training images   & 2{,}605 (36{,}895 boxes) \\
+Validation images & 114 (697 boxes) \\
+Test images       & 82 (760 boxes) \\
+Total annotations & 38{,}352 boxes \\
+Annotation format & YOLO (normalised \texttt{cx cy w h}) \\
+\bottomrule
+\end{tabular}
+\caption{Dataset summary.}
+\end{table}
+
+\noindent
+\textbf{Split imbalance.} The dataset is split 2605/114/82, so validation and
+test sets are small --- roughly 4\% and 3\% of the data. Metrics computed on 114
+images carry meaningful variance, which should be kept in mind when comparing
+runs that differ by a point or two of mAP.
+
+\subsection{Annotation Format}
+Each image has a matching \texttt{.txt} file with one line per object:
+
+\begin{lstlisting}
+<class_id> <x_center> <y_center> <width> <height>
+\end{lstlisting}
+
+\noindent
+All four coordinates are normalised to $[0,1]$ by image width and height, making
+labels resolution-independent. Un-normalised coordinates are the single most
+common cause of a detector that trains without error yet scores zero mAP; a
+validation utility (\texttt{check\_dataset.py}) was run before training and
+confirmed \texttt{label format OK} across all three splits, with 24 empty label
+files correctly treated as background images.
+
+\subsection{Class Distribution}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Class} & \textbf{Instances} & \textbf{\% of total} \\
+\midrule
+Person          & 9{,}872 & 25.7\% \\
+machinery       & 5{,}346 & 13.9\% \\
+NO-Safety Vest  & 4{,}158 & 10.8\% \\
+Safety Cone     & 3{,}502 & 9.1\% \\
+Hardhat         & 3{,}334 & 8.7\% \\
+NO-Mask         & 3{,}250 & 8.5\% \\
+Safety Vest     & 3{,}135 & 8.2\% \\
+NO-Hardhat      & 2{,}427 & 6.3\% \\
+Mask            & 1{,}700 & 4.4\% \\
+vehicle         & 1{,}628 & 4.2\% \\
+\midrule
+\textbf{Total}  & \textbf{38{,}352} & 100\% \\
+\bottomrule
+\end{tabular}
+\caption{Annotation counts per class across all splits.}
+\end{table}
+
+\noindent
+\textbf{Balance.} The most frequent class (Person, 9{,}872) outnumbers the least
+frequent (vehicle, 1{,}628) by roughly \textbf{6:1}. As predicted by this
+imbalance, vehicle records among the lowest validation AP of any class
+(Section~\ref{sec:perclass}).
+
+\subsection{Sample Annotated Images}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{ground_truth.png}
+\caption{Training images with ground-truth boxes overlaid, confirming that
+labels align correctly with the images before training begins.}
+\end{figure}
+
+%=====================================================================
+\section{Methodology}
+
+\subsection{Model Selection}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Variant} & \textbf{Params (M)} & \textbf{COCO mAP@0.5:0.95} & \textbf{Suitable for Jetson} \\
+\midrule
+YOLOv8n & 3.2  & 37.3 & Yes \\
+YOLOv8s & 11.2 & 44.9 & Marginal \\
+YOLOv8m & 25.9 & 50.2 & No \\
+YOLOv8l & 43.7 & 52.9 & No \\
+\bottomrule
+\end{tabular}
+\caption{YOLOv8 variants (reference COCO figures from the Ultralytics model card).}
+\end{table}
+
+\noindent
+\textbf{YOLOv8n was selected.} The larger variants are more accurate, but
+accuracy is not the only constraint: a detector that cannot keep up with the
+camera is useless regardless of its mAP. The nano variant is the only one that
+comfortably sustains real-time frame rates on Jetson-class hardware. The trained
+model has 3{,}007{,}598 parameters and 8.1 GFLOPs.
+
+\subsection{Transfer Learning}
+Training started from COCO-pretrained weights rather than random initialisation.
+COCO covers 80 everyday object categories including people and vehicles, so the
+backbone already encodes relevant object structure; only the detection head must
+adapt to the ten site-specific classes. The head was re-initialised for 10
+classes (\texttt{Overriding model.yaml nc=80 with nc=10}).
+
+\subsection{Input Resolution}
+Input images are letterboxed to $640 \times 640$: resized preserving aspect ratio,
+then padded with neutral grey. Stretching to a square would distort object shapes
+and hurt accuracy. The same letterbox transform is reimplemented in the Jetson
+script, and its padding offsets are inverted when mapping boxes back to original
+image coordinates.
+
+\subsection{Data Augmentation}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Technique} & \textbf{Setting} & \textbf{Purpose} \\
+\midrule
+Mosaic            & 1.0 & Combines 4 images; adds scale and context variety \\
+HSV jitter        & h .015 / s .7 / v .4 & Lighting and colour robustness \\
+Random scale      & 0.5 & Object-size invariance \\
+Translation       & 0.1 & Position invariance \\
+Horizontal flip   & 0.5 & Viewpoint variety \\
+Close mosaic      & last 10 epochs & Finish training on realistic images \\
+\bottomrule
+\end{tabular}
+\caption{Augmentation pipeline.}
+\end{table}
+
+\noindent
+\textbf{Mosaic} is the most impactful augmentation for detection: by tiling four
+images together it forces the model to handle objects at many scales and against
+unfamiliar backgrounds. It is disabled for the final 10 epochs
+(\texttt{close\_mosaic}) because the resulting composites are unlike real frames
+--- the model should finish training on the distribution it will actually see.
+The effect is visible as a discontinuity in the training loss curves at epoch 90.
+
+\subsection{Hyperparameters}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Base model        & YOLOv8n (COCO pretrained) \\
+Input size        & $640 \times 640$ \\
+Epochs            & 100 \\
+Batch size        & 16 \\
+Optimiser         & Auto (Ultralytics selects SGD or AdamW) \\
+Initial LR        & 0.01 \\
+Early-stop patience & 20 epochs (not triggered) \\
+Mixed precision   & Enabled (FP16) \\
+Random seed       & 42 \\
+Hardware          & NVIDIA Tesla T4 (Kaggle) \\
+Training time     & 38 minutes (0.636 hours) \\
+\bottomrule
+\end{tabular}
+\caption{Training configuration.}
+\end{table}
+
+\noindent
+\textbf{Why 100 epochs.} An initial run used 50 epochs. Its loss and mAP curves
+were still improving at the final epoch and early stopping never triggered,
+indicating the model was undertrained. Doubling the budget to 100 epochs produced
+a clear improvement (Section~\ref{sec:epochs}) and the curves now plateau,
+confirming convergence.
+
+\subsection{Evaluation Metrics}
+\begin{itemize}
+  \item \textbf{Precision} --- of the boxes predicted, the fraction that are correct.
+  \item \textbf{Recall} --- of the true objects, the fraction that were found.
+  \item \textbf{AP@0.5} --- average precision counting a box correct at IoU $\geq 0.5$.
+  \item \textbf{mAP@0.5:0.95} --- AP averaged over IoU thresholds 0.5 to 0.95 in
+        steps of 0.05. The stricter and more informative figure, since it rewards
+        precise localisation rather than merely overlapping the object.
+\end{itemize}
+
+%=====================================================================
+\section{Results}
+
+\subsection{Training Curves}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{training_curves.png}
+\caption{Box, classification and DFL losses (left) with precision, recall and
+mAP (right) over 100 epochs.}
+\end{figure}
+
+\noindent
+\textbf{Observations.}
+\begin{itemize}
+  \item \textbf{All losses decrease monotonically} and validation losses track
+        training losses without diverging, so the model is not overfitting
+        despite the small validation set.
+  \item \textbf{mAP plateaus after roughly epoch 85.} The best checkpoint by
+        mAP@0.5:0.95 was epoch \textbf{90}, and the final ten epochs vary within
+        only 0.011 mAP --- the model has converged. Further epochs would not
+        help; a larger model or more data would be required.
+  \item \textbf{The \texttt{close\_mosaic} switch at epoch 90} is visible as a
+        step in the training loss curves, where the augmentation difficulty
+        drops.
+  \item \textbf{Precision rises faster than recall} throughout, foreshadowing
+        the missed-detection failure mode discussed below.
+\end{itemize}
+
+\subsection{Effect of Training Budget}
+\label{sec:epochs}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Metric} & \textbf{50 epochs} & \textbf{100 epochs} & \textbf{Change} \\
+\midrule
+Val mAP@0.5         & 0.786 & \textbf{0.806} & $+0.020$ \\
+Val mAP@0.5:0.95    & 0.471 & \textbf{0.486} & $+0.015$ \\
+Test mAP@0.5        & 0.720 & \textbf{0.759} & $+0.039$ \\
+Test mAP@0.5:0.95   & 0.414 & \textbf{0.454} & $+0.040$ \\
+Test recall         & 0.662 & \textbf{0.716} & $+0.054$ \\
+\bottomrule
+\end{tabular}
+\caption{Doubling the training budget improved every metric, with the largest
+gains on the held-out test split.}
+\end{table}
+
+\noindent
+Notably the test-set gains ($+0.039$ mAP@0.5) exceed the validation gains
+($+0.020$), indicating the additional training improved genuine generalisation
+rather than fitting the validation set.
+
+\subsection{Overall Performance}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Metric} & \textbf{Validation} & \textbf{Test} \\
+\midrule
+mAP@0.5        & \textbf{0.8059} & \textbf{0.7594} \\
+mAP@0.5:0.95   & 0.4862 & 0.4542 \\
+mAP@0.75       & 0.5102 & --- \\
+Precision      & 0.8866 & 0.8586 \\
+Recall         & 0.7303 & 0.7155 \\
+Images         & 114 & 82 \\
+Instances      & 697 & 760 \\
+\bottomrule
+\end{tabular}
+\caption{Overall detection results. The test split is fully held out and was
+never used for checkpoint selection.}
+\end{table}
+
+\noindent
+The 4.6-point drop from validation to test mAP@0.5 is a normal generalisation
+gap, and the test figure is the more trustworthy estimate of field performance.
+
+\subsection{Per-Class Performance}
+\label{sec:perclass}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Class} & \textbf{Val AP@0.5} & \textbf{Val AP@0.5:0.95} & \textbf{Test AP@0.5} & \textbf{Test recall} \\
+\midrule
+Mask            & 0.9294 & 0.6216 & 0.7717 & 0.7500 \\
+Safety Vest     & 0.9137 & 0.5840 & 0.9009 & 0.8297 \\
+machinery       & 0.9061 & 0.6512 & 0.8245 & 0.7955 \\
+Hardhat         & 0.8737 & 0.5685 & 0.9241 & 0.8623 \\
+Safety Cone     & 0.8655 & 0.4607 & 0.4960 & 0.4239 \\
+Person          & 0.8495 & 0.5334 & 0.8772 & 0.8161 \\
+NO-Safety Vest  & 0.8151 & 0.4617 & 0.7958 & 0.7575 \\
+NO-Hardhat      & 0.6824 & 0.3479 & 0.5347 & 0.5854 \\
+NO-Mask         & 0.6405 & 0.3123 & 0.7508 & 0.6766 \\
+vehicle         & 0.5831 & 0.3203 & 0.7184 & 0.6585 \\
+\midrule
+\textbf{All}    & \textbf{0.8059} & \textbf{0.4862} & \textbf{0.7594} & \textbf{0.7155} \\
+\bottomrule
+\end{tabular}
+\caption{Per-class results, sorted by validation AP@0.5.}
+\end{table}
+
+\noindent
+\textbf{Analysis.} Three patterns stand out:
+
+\begin{itemize}
+  \item \textbf{The three ``NO-'' classes are consistently weakest}
+        (NO-Hardhat 0.68, NO-Mask 0.64, NO-Safety Vest 0.82 on validation).
+        Detecting the \emph{absence} of equipment is intrinsically harder than
+        detecting its presence: the model must recognise a bare head or torso as
+        a positive instance, which is a less distinctive visual pattern than a
+        brightly coloured hardhat or vest. This matters because the ``NO-''
+        classes are precisely the ones a safety monitor exists to catch.
+  \item \textbf{vehicle has the lowest validation AP (0.58)}, consistent with it
+        being the rarest class at 1{,}628 instances.
+  \item \textbf{Safety Cone collapses from validation to test} (0.87 $\rightarrow$
+        0.50, recall 0.42). The eight test images containing cones hold 92
+        instances between them --- dense clusters of small objects, exactly the
+        regime where a 640-pixel nano model struggles most.
+\end{itemize}
+
+\subsection{Precision--Recall Curve}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{BoxPR_curve.png}
+\caption{Precision--recall curve per class on the validation split. The area
+under each curve is that class's AP@0.5.}
+\end{figure}
+
+\subsection{Confusion Matrix}
+\label{sec:confusion}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{confusion_matrix_normalized.png}
+\caption{Normalised confusion matrix on the validation split, including the
+background row and column. Computed at the low evaluation confidence threshold
+used for mAP, which deliberately exposes low-confidence errors.}
+\end{figure}
+
+\noindent
+\textbf{Reading this matrix.} The background column counts missed objects (false
+negatives); the background row counts detections fired on empty regions (false
+positives). Two distinct error modes are visible:
+
+\begin{enumerate}
+  \item \textbf{Missed detections dominate.} The background column shows 24\% of
+        true NO-Mask instances and 19\% of NO-Hardhat instances going undetected.
+        This is why recall (0.73) trails precision (0.89) by 16 points.
+  \item \textbf{Presence/absence confusion.} Hardhat is predicted as NO-Hardhat
+        19\% of the time, and Safety Vest as NO-Safety Vest 34\% of the time.
+        The model reliably finds the \emph{person}, but sometimes misjudges
+        whether the equipment is present --- the hardest and most
+        safety-critical distinction in the task.
+\end{enumerate}
+
+\noindent
+\textbf{Deployment implication.} Because the dominant failure is missed objects
+rather than spurious ones, lowering the confidence threshold on the device
+recovers recall at a modest precision cost. Since NMS runs outside the exported
+graph, this is a runtime flag requiring no re-export --- a direct practical
+benefit of that design decision.
+
+\noindent
+\textbf{A note on comparability.} This matrix is computed at the evaluation
+confidence threshold (0.001) used for mAP, not at the deployment threshold
+(0.25). It therefore looks worse than a matrix produced during training
+validation, because it surfaces low-confidence predictions that a deployed system
+would discard. The two should not be compared directly.
+
+\subsection{Qualitative Results}
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\textwidth]{pred_sample1.jpg}
+  \caption{Validation image}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}
+  \includegraphics[width=\textwidth]{pred_sample2.jpg}
+  \caption{Validation image}
+\end{subfigure}
+\caption{Model predictions at the deployment confidence threshold (0.25).}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{pred_sample3.jpg}
+\caption{Prediction on a held-out test image.}
+\end{figure}
+
+\noindent
+\textbf{Failure cases.} The clearest failure mode is the Safety Cone collapse on
+the test split: where cones appear in dense clusters, many are missed entirely.
+At $640\times640$ input, a cone occupying a few dozen pixels is near the limit of
+what the nano model's coarsest feature map can resolve, and overlapping instances
+compound the difficulty by making NMS more likely to suppress genuine neighbours.
+
+\subsection{Inference Performance}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Metric} & \textbf{T4 (measured)} & \textbf{Jetson \fillin{} (to measure)} \\
+\midrule
+Latency per frame (ms) & \textbf{7.32} & \fillin \\
+Throughput (FPS)       & \textbf{136.6} & \fillin \\
+Inference only (ms)    & 7.5 & \fillin \\
+Preprocess (ms)        & 3.0 & \fillin \\
+Postprocess / NMS (ms) & 9.2 & \fillin \\
+Model size --- PyTorch (MB) & 6.26 & --- \\
+Model size --- ONNX (MB)    & 12.27 & 12.27 \\
+Precision              & FP32 & FP16 \\
+\bottomrule
+\end{tabular}
+\caption{Inference benchmarks. The Jetson column is to be filled after on-device
+testing; T4 figures are measured.}
+\end{table}
+
+\noindent
+\textbf{Real-time criterion.} Live video requires the per-frame budget to stay
+under the camera's frame interval --- 33\,ms at 30\,FPS. At 7.32\,ms end-to-end
+the T4 has a $4.5\times$ margin. Note that on the T4 the \emph{postprocessing}
+(9.2\,ms) actually costs more than inference (7.5\,ms); on a Jetson this balance
+will shift, and NMS on the CPU may become the bottleneck rather than the network
+itself.
+
+%=====================================================================
+\section{Edge Deployment}
+
+\subsection{Export Pipeline}
+\begin{center}
+YOLOv8n \texttt{.pt} $\rightarrow$ ONNX (no NMS) $\rightarrow$ TensorRT engine (FP16) $\rightarrow$ Jetson
+\end{center}
+
+\subsection{Output Format and Postprocessing}
+The exported graph produces a single tensor of shape
+$1 \times 14 \times 8400$, where $14 = 4 + 10$ channels (box centre and size,
+plus ten class scores) and 8400 is the anchor count at $640\times640$. Box
+coordinates are \emph{in pixels of the letterboxed input}, not normalised. The
+deployment script performs:
+
+\begin{enumerate}
+  \item \textbf{Confidence filtering} --- discard anchors whose best class score
+        is below the threshold.
+  \item \textbf{Format conversion} --- centre/size to corner coordinates.
+  \item \textbf{Letterbox inversion} --- subtract padding, divide by the resize
+        ratio to recover original-image coordinates.
+  \item \textbf{Class-wise NMS} --- suppress duplicates independently per class.
+\end{enumerate}
+
+\noindent
+This postprocessing was verified against synthetic input with a known
+ground-truth box: a box mapped forward into network space and back recovers its
+original coordinates with zero error. Edge cases were also tested, including
+empty detections, boxes exceeding image bounds, and overlapping boxes of
+different classes.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Check} & \textbf{Result} \\
+\midrule
+ONNX export & Success (onnxslim simplified) \\
+Input tensor  & \texttt{images}, $1 \times 3 \times 640 \times 640$ \\
+Output tensor & \texttt{output0}, $1 \times 14 \times 8400$ \\
+Channel count matches $4 + n_c$ & Verified \\
+Opset version & 13 \\
+\bottomrule
+\end{tabular}
+\caption{Export verification.}
+\end{table}
+
+\subsection{Precision and the Accuracy Trade-off}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Precision} & \textbf{mAP@0.5} & \textbf{Latency (ms)} & \textbf{Size (MB)} \\
+\midrule
+FP32 (measured, T4) & 0.806 & 7.32 & 12.27 \\
+FP16 (to measure)   & \fillin & \fillin & \fillin \\
+INT8 (to measure)   & \fillin & \fillin & \fillin \\
+\bottomrule
+\end{tabular}
+\caption{Precision comparison. INT8 requires calibration data and costs accuracy
+--- measure it rather than assuming the speedup is free.}
+\end{table}
+
+\subsection{Deployment Procedure}
+\begin{lstlisting}[language=bash]
+# On the Jetson, build the FP16 engine
+/usr/src/tensorrt/bin/trtexec \
+    --onnx=detector.onnx \
+    --saveEngine=detector.engine \
+    --fp16 --workspace=4096
+
+# Run live detection
+python3 infer_jetson.py --engine detector.engine \
+        --meta detector_meta.json --source 0
+
+# Recover recall by lowering the confidence threshold
+python3 infer_jetson.py --engine detector.engine \
+        --meta detector_meta.json --source 0 --conf 0.15
+\end{lstlisting}
+
+\noindent
+The deployment bundle contains \texttt{detector.onnx}, a
+\texttt{detector\_meta.json} sidecar with the class list and default thresholds,
+the inference script and a deployment guide. \textbf{Neither PyTorch nor
+Ultralytics is required on the device} --- the script depends only on ONNX
+Runtime or TensorRT, NumPy and OpenCV.
+
+\subsection{If the Frame Rate Is Insufficient}
+\begin{enumerate}
+  \item \textbf{Reduce input resolution} to 416 or 320. This is the largest
+        single lever --- compute scales roughly with the square of input size ---
+        but it will worsen the small-object performance that already limits
+        Safety Cone detection.
+  \item \textbf{Confirm FP16 is active}, and consider INT8 with calibration.
+  \item \textbf{Optimise postprocessing.} On the T4, NMS already costs more than
+        inference; on a Jetson CPU this gap will widen. A vectorised or
+        GPU-side NMS would help more than a faster network.
+  \item \textbf{Run \texttt{jetson\_clocks}} to lock the board at maximum clocks.
+\end{enumerate}
+
+%=====================================================================
+\section{Discussion}
+
+\subsection{What Worked}
+\begin{itemize}
+  \item \textbf{Validating labels before training.} The dataset check confirmed
+        all 38{,}352 boxes were correctly normalised before a single epoch ran,
+        eliminating the most common silent-failure mode in detection.
+  \item \textbf{COCO pretrained weights} gave a usable detector within ten epochs
+        (mAP@0.5 of 0.62), far faster than training from scratch.
+  \item \textbf{Diagnosing undertraining from the curves.} Recognising that the
+        50-epoch run had not plateaued, rather than accepting its numbers, gained
+        4 points of test mAP.
+  \item \textbf{Keeping NMS outside the graph} means the recall/precision
+        operating point can be retuned on the device --- valuable given that
+        missed detections are the dominant error.
+\end{itemize}
+
+\subsection{Limitations}
+\begin{itemize}
+  \item \textbf{Very small evaluation sets.} 114 validation and 82 test images
+        mean per-class metrics rest on few instances --- Safety Cone's test AP
+        comes from just 8 images. Differences of one or two mAP points are within
+        noise.
+  \item \textbf{Recall is the binding constraint.} At 0.72 test recall, roughly
+        one object in four is missed. For a safety application where the cost of
+        a missed violation exceeds that of a false alarm, this is the weakest
+        aspect of the system.
+  \item \textbf{The safety-critical classes are the weakest.} NO-Hardhat and
+        NO-Mask have the lowest AP of all classes, yet they are exactly what a
+        compliance monitor must detect.
+  \item \textbf{Small, clustered objects fail.} Safety Cone performance halves on
+        the test split where cones appear densely.
+  \item \textbf{Jetson figures not yet measured.} All timings are from a T4.
+\end{itemize}
+
+\subsection{Possible Improvements}
+\begin{enumerate}
+  \item \textbf{Tune the operating point for recall} using the PR curve. A safety
+        system should accept more false alarms to miss fewer violations; the
+        current default (0.25) is precision-oriented.
+  \item \textbf{More data for the ``NO-'' classes}, which are both the weakest
+        and the most important.
+  \item \textbf{Higher input resolution} (960 or 1280) to recover small-object
+        recall, trading frame rate --- affordable given the current $4.5\times$
+        margin.
+  \item \textbf{A larger backbone (YOLOv8s)} if the Jetson proves fast enough;
+        the T4 headroom suggests it might be.
+  \item \textbf{Object tracking} across frames to stabilise detections and
+        recover objects missed in individual frames --- likely the
+        highest-value addition for video, since a worker missed in one frame is
+        usually detected in the next.
+\end{enumerate}
+
+%=====================================================================
+\section{Conclusion}
+A YOLOv8n detector trained for 100 epochs on 2{,}605 construction-site images
+reached mAP@0.5 of 0.806 on validation and 0.759 on a held-out test split, at
+7.3\,ms per frame (137\,FPS) on a Tesla T4 --- a $4.5\times$ margin over the
+30\,FPS real-time budget. Doubling the training budget from 50 to 100 epochs
+improved test mAP@0.5 by 3.9 points and test recall by 5.4 points, and the loss
+curves now confirm convergence. The dominant error mode is missed detections
+rather than misclassification, with the safety-critical ``NO-equipment'' classes
+performing worst; because NMS is kept outside the exported graph, the
+recall/precision trade-off can be retuned on the device without re-exporting. The
+model exports cleanly to a 12.3\,MB ONNX graph with verified output shape and is
+ready for TensorRT deployment on a Jetson device.
+
+%=====================================================================
+\section*{Appendix A: Reproducing the Results}
+\begin{lstlisting}[language=bash]
+python src/check_dataset.py --data configs/data.yaml
+python src/train.py        --config configs/config.yaml
+python src/evaluate.py     --config configs/config.yaml --split val
+python src/evaluate.py     --config configs/config.yaml --split test
+python src/export_onnx.py  --config configs/config.yaml
+\end{lstlisting}
+
+\section*{Appendix B: Repository Layout}
+\begin{lstlisting}
+project2_detection/
+  configs/config.yaml        # hyperparameters
+  configs/data.yaml          # dataset paths and class names
+  src/check_dataset.py       # label validation (run first)
+  src/common.py              # shared weight-location helper
+  src/train.py               # training
+  src/evaluate.py            # mAP, curves, latency, samples
+  src/export_onnx.py         # ONNX export
+  jetson/infer_jetson.py     # on-device inference (letterbox + NMS)
+  jetson/DEPLOYMENT.md       # deployment guide
+  notebooks/project2_kaggle.ipynb
+\end{lstlisting}
+
+\end{document}

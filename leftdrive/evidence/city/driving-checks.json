@@ -1,0 +1,54 @@
+{
+  "city-open-landmarks": {
+    "maximum_command_with_20_limit_kmh": 20.0,
+    "sign_labels_used": [
+      "0",
+      "14",
+      "1",
+      "35",
+      "2",
+      "38"
+    ],
+    "stop_dwells": [
+      {
+        "edge": [
+          "A0",
+          "A1"
+        ],
+        "observed_stop_span_s": 1.248,
+        "resumed_at_sim_s": 23.032
+      },
+      {
+        "edge": [
+          "A2",
+          "A3"
+        ],
+        "observed_stop_span_s": 1.332,
+        "resumed_at_sim_s": 105.284
+      }
+    ]
+  },
+  "city-closure-rectified": {
+    "maximum_command_with_20_limit_kmh": 20.0,
+    "sign_labels_used": [
+      "13",
+      "38",
+      "0"
+    ]
+  },
+  "city-right-final": {
+    "maximum_command_with_20_limit_kmh": 20.0,
+    "sign_labels_used": [
+      "13",
+      "0"
+    ]
+  },
+  "city-bypass-final": {
+    "maximum_command_with_20_limit_kmh": null,
+    "sign_labels_used": [
+      "13"
+    ],
+    "southernmost_trace_on_eastbound_pass_m": -47.71806659667517,
+    "initial_left_lane_y_m": -43.15
+  }
+}

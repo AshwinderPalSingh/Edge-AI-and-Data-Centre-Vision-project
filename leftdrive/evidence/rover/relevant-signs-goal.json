@@ -1,0 +1,117 @@
+{
+  "scenario": "city_rover",
+  "destination": "110.273,92.447",
+  "start": "depot",
+  "goal": true,
+  "terminal": "arrived",
+  "goal_distance_m": 1.3655379812631008,
+  "traveled_m": 355.67411496210804,
+  "overlaps": [],
+  "contact_guard": [],
+  "traffic_displacement_m": {
+    "traffic_parked_0": 0.0,
+    "traffic_moving_lead": 127.22110407286146,
+    "traffic_cross_town": 150.3760539148917,
+    "traffic_north_service": 150.73732241969026,
+    "traffic_west_perimeter": 231.59357002055634,
+    "traffic_east_local": 101.40947713394324,
+    "traffic_market_local": 98.26524612656401,
+    "traffic_northwest": 100.31464917279895,
+    "traffic_south_loop": 101.73289372485593
+  },
+  "closest_following_gap_m": 7.069999999999997,
+  "route_changes": [
+    {
+      "stamp": 10.828,
+      "route": "A0 / A1 / A2 / A3 / A4 / B4 / C4 / D4 / D3",
+      "closed": []
+    },
+    {
+      "stamp": 29.156,
+      "route": "A1 / A2 / A3 / A4 / B4 / C4 / D4 / D3",
+      "closed": []
+    },
+    {
+      "stamp": 42.828,
+      "route": "A2 / A3 / A4 / B4 / C4 / D4 / D3",
+      "closed": []
+    },
+    {
+      "stamp": 60.488,
+      "route": "A3 / A4 / B4 / C4 / D4 / D3",
+      "closed": []
+    },
+    {
+      "stamp": 75.988,
+      "route": "A4 / B4 / C4 / D4 / D3",
+      "closed": []
+    },
+    {
+      "stamp": 84.24,
+      "route": "B4 / C4 / D4 / D3",
+      "closed": []
+    },
+    {
+      "stamp": 98.24,
+      "route": "C4 / D4 / D3",
+      "closed": []
+    },
+    {
+      "stamp": 115.408,
+      "route": "D4 / D3",
+      "closed": []
+    }
+  ],
+  "sign_events": [
+    {
+      "label": "0",
+      "action": "speed limit 20 km/h",
+      "probability": 0.7165213823318481,
+      "relevance": 1.0,
+      "edge": [
+        "A0",
+        "A1"
+      ],
+      "along": 26.195190063135428,
+      "stamp": 11.408,
+      "box": [
+        430,
+        147,
+        457,
+        175
+      ]
+    },
+    {
+      "label": "14",
+      "action": "stop",
+      "probability": 0.5279834270477295,
+      "relevance": 1.0,
+      "edge": [
+        "A2",
+        "A3"
+      ],
+      "along": 33.738916936125904,
+      "stamp": 47.156,
+      "box": [
+        417,
+        145,
+        448,
+        177
+      ]
+    }
+  ],
+  "signal_crossings": [
+    {
+      "approach": "A0-A1",
+      "phase": "green",
+      "sim_s": 22.1
+    }
+  ],
+  "red_signal_stationary": {},
+  "local_bypass_frames": 0,
+  "turnaround_count": 0,
+  "frames": 315,
+  "duration_sim_s": 106.328,
+  "camera_command_p95_ms": 543.9999999999975,
+  "last_reason": "destination 110.273,92.447 reached"
+}

@@ -1,0 +1,18 @@
+{
+  "classes": [
+    "Hardhat",
+    "Mask",
+    "NO-Hardhat",
+    "NO-Mask",
+    "NO-Safety Vest",
+    "Person",
+    "Safety Cone",
+    "Safety Vest",
+    "machinery",
+    "vehicle"
+  ],
+  "image_size": 640,
+  "conf": 0.25,
+  "iou": 0.45,
+  "output_layout": "1 x (4 + nc) x anchors, xywh in input pixels"
+}

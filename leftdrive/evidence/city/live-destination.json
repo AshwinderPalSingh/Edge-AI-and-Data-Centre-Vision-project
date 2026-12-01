@@ -1,0 +1,81 @@
+{
+  "scenario": "city_open",
+  "destination": "-46.85,-65",
+  "start": "depot",
+  "goal": true,
+  "terminal": "arrived",
+  "goal_distance_m": 0.6917994835883513,
+  "traveled_m": 23.693750003294408,
+  "overlaps": [],
+  "contact_guard": [],
+  "traffic_displacement_m": {
+    "traffic_moving_lead": 88.34200301616507,
+    "traffic_cross_town": 112.79309325869656,
+    "traffic_north_service": 89.02221180263174
+  },
+  "closest_following_gap_m": 7.069999999999997,
+  "route_changes": [
+    {
+      "stamp": 4.756,
+      "route": "A0 / A1",
+      "closed": []
+    }
+  ],
+  "sign_events": [
+    {
+      "label": "0",
+      "action": "speed limit 20 km/h",
+      "probability": 0.7113344073295593,
+      "relevance": 1.0,
+      "edge": [
+        "A0",
+        "A1"
+      ],
+      "along": 26.24018124367813,
+      "stamp": 5.176,
+      "box": [
+        430,
+        147,
+        457,
+        175
+      ]
+    },
+    {
+      "label": "14",
+      "action": "stop",
+      "probability": 0.5527284443378448,
+      "relevance": 1.0,
+      "edge": [
+        "A0",
+        "A1"
+      ],
+      "along": 43.728538256325066,
+      "stamp": 12.42,
+      "box": [
+        433,
+        147,
+        457,
+        173
+      ]
+    }
+  ],
+  "local_bypass_frames": 0,
+  "frames": 122,
+  "duration_sim_s": 36.748,
+  "camera_command_p95_ms": 411.9999999999999,
+  "last_reason": "destination -46.85,-65 reached",
+  "arrivals": [
+    {
+      "target": "-46.85,-71",
+      "simulation_time_s": 13.92,
+      "driver_video_frame": 24,
+      "distance_m": 1.1008825831431523
+    },
+    {
+      "target": "-46.85,-65",
+      "simulation_time_s": 30.92,
+      "driver_video_frame": 86,
+      "distance_m": 0.6917994835883514
+    }
+  ]
+}

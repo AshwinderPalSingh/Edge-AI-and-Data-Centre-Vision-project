@@ -1,0 +1,20 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# macOS metadata
+.DS_Store
+
+# Temporary results and archives
+result/
+results_run3/
+*.zip
+
+# Checkpoints / temporary files
+*.tmp
+*.log
+
+# Local notebook environment and checkpoints
+.venv-inference/
+.ipynb_checkpoints/

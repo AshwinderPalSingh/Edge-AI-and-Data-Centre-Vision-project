@@ -1,0 +1,104 @@
+[
+  {
+    "run": "delivery-verified",
+    "eligible_estimates": 106,
+    "pairs": 85,
+    "bias_m": 0.21034554918245815,
+    "mae_m": 1.327443365751142,
+    "p95_absolute_error_m": 2.454649922250895,
+    "distance_bands": {
+      "under_5m": {
+        "pairs": 40,
+        "bias_m": 0.1151645855453601,
+        "mae_m": 0.13512722037461483,
+        "p95_absolute_error_m": 0.3536708004411536
+      },
+      "5_to_12m": {
+        "pairs": 30,
+        "bias_m": 1.16175021800645,
+        "mae_m": 1.16175021800645,
+        "p95_absolute_error_m": 1.8790470511574475
+      },
+      "12_to_20m": {
+        "pairs": 15,
+        "bias_m": -1.4386478854332656,
+        "mae_m": 4.838339382244597,
+        "p95_absolute_error_m": 11.804258776310697
+      },
+      "above_20m": {
+        "pairs": 0,
+        "bias_m": null,
+        "mae_m": null,
+        "p95_absolute_error_m": null
+      }
+    }
+  },
+  {
+    "run": "blocked-current",
+    "eligible_estimates": 34,
+    "pairs": 28,
+    "bias_m": 1.4218675693462757,
+    "mae_m": 1.4218675693462757,
+    "p95_absolute_error_m": 2.3116583860866147,
+    "distance_bands": {
+      "under_5m": {
+        "pairs": 0,
+        "bias_m": null,
+        "mae_m": null,
+        "p95_absolute_error_m": null
+      },
+      "5_to_12m": {
+        "pairs": 20,
+        "bias_m": 1.20673814192493,
+        "mae_m": 1.20673814192493,
+        "p95_absolute_error_m": 1.6482168089257263
+      },
+      "12_to_20m": {
+        "pairs": 8,
+        "bias_m": 1.9596911378996416,
+        "mae_m": 1.9596911378996416,
+        "p95_absolute_error_m": 2.3192712585948394
+      },
+      "above_20m": {
+        "pairs": 0,
+        "bias_m": null,
+        "mae_m": null,
+        "p95_absolute_error_m": null
+      }
+    }
+  },
+  {
+    "run": "queue-recovery",
+    "eligible_estimates": 192,
+    "pairs": 185,
+    "bias_m": 0.24331067650239974,
+    "mae_m": 0.3393983009490409,
+    "p95_absolute_error_m": 0.7027629596245373,
+    "distance_bands": {
+      "under_5m": {
+        "pairs": 143,
+        "bias_m": 0.22118287628853897,
+        "mae_m": 0.31719364648360066,
+        "p95_absolute_error_m": 0.5877859445952236
+      },
+      "5_to_12m": {
+        "pairs": 42,
+        "bias_m": 0.3186505677067353,
+        "mae_m": 0.4149998625813729,
+        "p95_absolute_error_m": 0.826274616354181
+      },
+      "12_to_20m": {
+        "pairs": 0,
+        "bias_m": null,
+        "mae_m": null,
+        "p95_absolute_error_m": null
+      },
+      "above_20m": {
+        "pairs": 0,
+        "bias_m": null,
+        "mae_m": null,
+        "p95_absolute_error_m": null
+      }
+    }
+  }
+]

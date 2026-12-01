@@ -1,0 +1,72 @@
+{
+  "scenario": "queue",
+  "seed": 12,
+  "method": "geometry",
+  "frames": 271,
+  "duration_sim_s": 85.084,
+  "goal": true,
+  "controlled_stop": false,
+  "reported": "arrived",
+  "settled": true,
+  "goal_distance_m": 0.5758366294221734,
+  "final_pose": [
+    -46.78867022008759,
+    57.32564847603869,
+    1.537858001717253
+  ],
+  "decision_opportunities": 1,
+  "expected_sign_action": "stop",
+  "committed_sign": {
+    "track": 0,
+    "label": "14",
+    "probability": 0.6777619123458862,
+    "relevance": 0.7339861110773345,
+    "offset": 1.7944108545701118,
+    "box": [
+      403,
+      132,
+      462,
+      194
+    ],
+    "xy": [
+      8.94501012481611,
+      0.9983999999999998
+    ],
+    "source": "size",
+    "frames": 9,
+    "relevant": true,
+    "action": "stop",
+    "stamp": 24.264,
+    "gate": 12.570922171167147
+  },
+  "wrong_sign_action": 0,
+  "missed_applicable": 0,
+  "stop_line_served": true,
+  "stop_line_crossed": true,
+  "sign_execution_error": 0,
+  "unnecessary_stop": 0,
+  "total_stops": 4,
+  "collisions": 0,
+  "collision_actors": [],
+  "departure_events": 0,
+  "min_gap_m": 2.077223925301236,
+  "seconds_below_following_gap": 2.799999999999999,
+  "range_pairs": 0,
+  "range_bias_m": null,
+  "range_mae_m": null,
+  "route": "direct",
+  "detour_success": false,
+  "last_reason": "Parcel Bay landmark reached",
+  "camera_command_sim_ms": {
+    "p50": 319.9999999999932,
+    "p95": 403.9999999999999
+  },
+  "after_image_receive_ms": {
+    "p50": 298.641066,
+    "p95": 362.6047905
+  },
+  "traffic_ms": {
+    "p50": 262.69353199950274,
+    "p95": 305.4677769996488
+  }
+}

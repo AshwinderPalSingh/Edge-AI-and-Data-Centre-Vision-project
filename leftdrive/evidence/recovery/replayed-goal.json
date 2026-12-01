@@ -1,0 +1,145 @@
+{
+  "scenario": "city_rover",
+  "destination": "59.470,43.093",
+  "start": "depot",
+  "goal": true,
+  "terminal": "arrived",
+  "goal_distance_m": 0.30920715966922196,
+  "traveled_m": 330.10654469182276,
+  "overlaps": [],
+  "contact_guard": [],
+  "traffic_displacement_m": {
+    "traffic_parked_0": 0.0,
+    "traffic_moving_lead": 127.22058103967818,
+    "traffic_cross_town": 124.51282288551972,
+    "traffic_north_service": 150.7373231406668,
+    "traffic_west_perimeter": 231.59357002055634,
+    "traffic_east_local": 101.40947713394324,
+    "traffic_market_local": 97.56796028572565,
+    "traffic_northwest": 100.31589828690082,
+    "traffic_south_loop": 101.73289372485593
+  },
+  "closest_following_gap_m": 2.8619526791493306,
+  "route_changes": [
+    {
+      "stamp": 7.996,
+      "route": "A0 / A1 / A2 / B2 / C2 / D2 / D3 / C3",
+      "closed": []
+    },
+    {
+      "stamp": 28.3,
+      "route": "A1 / A2 / B2 / C2 / D2 / D3 / C3",
+      "closed": []
+    },
+    {
+      "stamp": 45.38,
+      "route": "A2 / B2 / C2 / D2 / D3 / C3",
+      "closed": []
+    },
+    {
+      "stamp": 53.88,
+      "route": "B2 / C2 / D2 / D3 / C3",
+      "closed": []
+    },
+    {
+      "stamp": 90.548,
+      "route": "C2 / D2 / D3 / C3",
+      "closed": []
+    },
+    {
+      "stamp": 130.552,
+      "route": "D2 / D3 / C3",
+      "closed": []
+    },
+    {
+      "stamp": 152.048,
+      "route": "D3 / C3",
+      "closed": []
+    }
+  ],
+  "sign_events": [
+    {
+      "label": "0",
+      "action": "speed limit 20 km/h",
+      "probability": 0.7432209253311157,
+      "relevance": 1.0,
+      "edge": [
+        "A0",
+        "A1"
+      ],
+      "along": 26.195190063135428,
+      "stamp": 8.72,
+      "box": [
+        430,
+        147,
+        457,
+        175
+      ]
+    },
+    {
+      "label": "1",
+      "action": "speed limit 30 km/h",
+      "probability": 0.652061402797699,
+      "relevance": 1.0,
+      "edge": [
+        "A1",
+        "A2"
+      ],
+      "along": 11.403110029087873,
+      "stamp": 28.632,
+      "box": [
+        55,
+        56,
+        278,
+        279
+      ]
+    },
+    {
+      "label": "13",
+      "action": "yield",
+      "probability": 0.8259396255016327,
+      "relevance": 1.0,
+      "edge": [
+        "D2",
+        "D3"
+      ],
+      "along": 34.00109336451925,
+      "stamp": 133.8,
+      "box": [
+        431,
+        147,
+        461,
+        176
+      ]
+    }
+  ],
+  "signal_crossings": [
+    {
+      "approach": "A0-A1",
+      "phase": "green",
+      "sim_s": 21.8
+    },
+    {
+      "approach": "A2-B2",
+      "phase": "green",
+      "sim_s": 48.3
+    },
+    {
+      "approach": "C2-D2",
+      "phase": "green",
+      "sim_s": 125.5
+    }
+  ],
+  "red_signal_stationary": {
+    "C2-D2": {
+      "samples": 317,
+      "closest_front_gap_m": 0.8891523658186884
+    }
+  },
+  "local_bypass_frames": 93,
+  "turnaround_count": 0,
+  "frames": 758,
+  "duration_sim_s": 155.468,
+  "camera_command_p95_ms": 402.400000000004,
+  "last_reason": "destination 59.470,43.093 reached"
+}

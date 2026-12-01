@@ -1,0 +1,81 @@
+{
+  "scenario": "city_rover",
+  "destination": "library",
+  "start": "-46.85,10",
+  "goal": true,
+  "terminal": "arrived",
+  "goal_distance_m": 0.7914057382097484,
+  "traveled_m": 61.79919618116528,
+  "overlaps": [],
+  "contact_guard": [],
+  "traffic_displacement_m": {
+    "traffic_parked_0": 0.0,
+    "traffic_moving_lead": 81.94560304511361,
+    "traffic_cross_town": 104.36866400000957,
+    "traffic_north_service": 66.5453211384648,
+    "traffic_west_perimeter": 110.25227653049687,
+    "traffic_east_local": 100.22701721225155,
+    "traffic_market_local": 87.07963596626394,
+    "traffic_northwest": 71.45795269889874,
+    "traffic_south_loop": 94.14824395523014
+  },
+  "closest_following_gap_m": 31.877232014353915,
+  "route_changes": [
+    {
+      "stamp": 11.18,
+      "route": "A2 / A3 / A4",
+      "closed": []
+    },
+    {
+      "stamp": 28.764,
+      "route": "A3 / A4",
+      "closed": []
+    }
+  ],
+  "sign_events": [
+    {
+      "label": "14",
+      "action": "stop",
+      "probability": 0.5315035164356232,
+      "relevance": 1.0,
+      "edge": [
+        "A2",
+        "A3"
+      ],
+      "along": 33.647874627508905,
+      "stamp": 15.516,
+      "box": [
+        417,
+        145,
+        449,
+        177
+      ]
+    },
+    {
+      "label": "14",
+      "action": "stop",
+      "probability": 0.5186272164185842,
+      "relevance": 1.0,
+      "edge": [
+        "A3",
+        "A4"
+      ],
+      "along": 42.764356996537984,
+      "stamp": 33.516,
+      "box": [
+        436,
+        148,
+        460,
+        173
+      ]
+    }
+  ],
+  "signal_crossings": [],
+  "red_signal_stationary": {},
+  "local_bypass_frames": 0,
+  "turnaround_count": 0,
+  "frames": 91,
+  "duration_sim_s": 24.168,
+  "camera_command_p95_ms": 476.0,
+  "last_reason": "destination library reached"
+}

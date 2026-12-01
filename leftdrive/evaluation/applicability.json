@@ -1,0 +1,11 @@
+{
+  "clear": {"applicable": "14"},
+  "competing": {"applicable": "14", "other_approach": "14"},
+  "irrelevant_priority": {"applicable": "14", "other_approach": "12"},
+  "applicable_priority": {"applicable": "12", "other_approach": "14"},
+  "occluded": {"applicable": "14", "other_approach": "12"},
+  "slow": {"applicable": "14"},
+  "queue": {"applicable": "14"},
+  "detour": {"applicable": "14"},
+  "blocked": {"applicable": "14"}
+}

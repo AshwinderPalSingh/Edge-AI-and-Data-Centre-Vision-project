@@ -1,0 +1,167 @@
+{
+  "scenario": "city_right",
+  "destination": "northeast",
+  "start": "market",
+  "goal": true,
+  "terminal": "arrived",
+  "goal_distance_m": 0.27259890215824595,
+  "traveled_m": 325.25295761488525,
+  "overlaps": [],
+  "contact_guard": [],
+  "traffic_displacement_m": {
+    "traffic_parked_0": 0.0,
+    "traffic_parked_1": 0.0,
+    "traffic_parked_2": 0.0,
+    "traffic_cross_town": 28.69599999999997,
+    "traffic_north_service": 150.73659520002286
+  },
+  "closest_following_gap_m": 14.70788868575669,
+  "route_changes": [
+    {
+      "stamp": 7.636,
+      "route": "B1 / C1 / D1 / D2 / D3 / D4",
+      "closed": []
+    },
+    {
+      "stamp": 18.136,
+      "route": "B1 / C1 / C0 / D0 / D1 / D2 / D3 / D4",
+      "closed": [
+        [
+          "C1",
+          "C2"
+        ],
+        [
+          "C1",
+          "D1"
+        ]
+      ]
+    },
+    {
+      "stamp": 38.884,
+      "route": "C1 / C0 / D0 / D1 / D2 / D3 / D4",
+      "closed": [
+        [
+          "C1",
+          "C2"
+        ],
+        [
+          "C1",
+          "D1"
+        ]
+      ]
+    },
+    {
+      "stamp": 60.884,
+      "route": "C0 / D0 / D1 / D2 / D3 / D4",
+      "closed": [
+        [
+          "C1",
+          "C2"
+        ],
+        [
+          "C1",
+          "D1"
+        ]
+      ]
+    },
+    {
+      "stamp": 79.136,
+      "route": "D0 / D1 / D2 / D3 / D4",
+      "closed": [
+        [
+          "C1",
+          "C2"
+        ],
+        [
+          "C1",
+          "D1"
+        ]
+      ]
+    },
+    {
+      "stamp": 99.968,
+      "route": "D1 / D2 / D3 / D4",
+      "closed": [
+        [
+          "C1",
+          "C2"
+        ],
+        [
+          "C1",
+          "D1"
+        ]
+      ]
+    },
+    {
+      "stamp": 136.052,
+      "route": "D2 / D3 / D4",
+      "closed": []
+    },
+    {
+      "stamp": 168.384,
+      "route": "D3 / D4",
+      "closed": []
+    }
+  ],
+  "sign_events": [
+    {
+      "label": "13",
+      "action": "yield",
+      "probability": 0.852182000875473,
+      "relevance": 1.0,
+      "edge": [
+        "B1",
+        "C1"
+      ],
+      "along": 50.0482883366756,
+      "stamp": 10.552,
+      "box": [
+        427,
+        147,
+        453,
+        174
+      ]
+    },
+    {
+      "label": "13",
+      "action": "yield",
+      "probability": 0.8149418234825134,
+      "relevance": 1.0,
+      "edge": [
+        "D2",
+        "D3"
+      ],
+      "along": 34.447512921890166,
+      "stamp": 140.8,
+      "box": [
+        421,
+        146,
+        450,
+        175
+      ]
+    },
+    {
+      "label": "0",
+      "action": "speed limit 20 km/h",
+      "probability": 0.9104062914848328,
+      "relevance": 1.0,
+      "edge": [
+        "D3",
+        "D4"
+      ],
+      "along": 13.248828382864986,
+      "stamp": 168.636,
+      "box": [
+        337,
+        125,
+        412,
+        202
+      ]
+    }
+  ],
+  "local_bypass_frames": 0,
+  "frames": 373,
+  "duration_sim_s": 170.332,
+  "camera_command_p95_ms": 463.99999999999864,
+  "last_reason": "destination northeast reached"
+}

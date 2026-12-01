@@ -1,0 +1,602 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{float}
+
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}
+\newcommand{\fillin}{\textcolor{gray}{\rule{2cm}{0.4pt}}}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  frame=single,
+  breaklines=true,
+  showstringspaces=false
+}
+
+\graphicspath{{figures/p1/}{figures/}}
+
+\title{\textbf{Project 1: Traffic Sign Classification using Transfer Learning}\\
+       \large Edge AI and Data Centre Vision --- Course Project}
+\author{Ashwinder}
+\date{October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+This project builds a German traffic sign classification system using transfer
+learning and prepares it for deployment on an NVIDIA Jetson edge device. A
+MobileNetV3-Large backbone pretrained on ImageNet is fine-tuned on the GTSRB
+dataset (39{,}209 images, 43 classes) using a two-phase schedule that first
+trains only a new classification head and then fine-tunes the whole network at a
+reduced learning rate. The model reaches \textbf{99.98\% validation accuracy},
+misclassifying a single image out of 5{,}881, and runs at \textbf{6.16\,ms per
+image (162 FPS)} on a Tesla T4. It is exported to ONNX with verified numerical
+parity against the PyTorch model ($7\times10^{-6}$ maximum absolute difference)
+and packaged for TensorRT inference on the target hardware.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section{Introduction}
+
+\noindent
+Picture a small autonomous delivery vehicle approaching a junction at dusk. Rain
+streaks its camera, the light is fading, and a red-bordered triangle is
+half-hidden behind a branch. Is it telling the vehicle to give way, or warning
+of road works ahead? A human driver would glance at it and know. The vehicle
+has a fraction of a second and only the computer it carries on board: it cannot
+rely on a network connection, and every millisecond it spends deciding is road
+it has already covered. One camera crop, one decision, made on the device
+itself --- that is the problem this project addresses.
+
+\subsection{Problem Statement}
+An autonomous ground vehicle must react to road signs in real time. Given a
+cropped camera region containing a single sign, the system must determine which
+of 43 sign types it is, so that the controller can apply the appropriate rule
+(speed limit, stop, yield, and so on). The decision must be made fast enough to
+keep up with a live camera on embedded hardware, and the model must be small
+enough to fit on a Jetson module alongside the rest of the robot's software.
+
+\subsection{Why Classification is the Right Task}
+The three core vision tasks answer different questions:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Task} & \textbf{Question answered} & \textbf{Output} \\
+\midrule
+Classification & \emph{What} is in the image? & One label per image \\
+Detection      & \emph{What} and \emph{where}? & Boxes + labels \\
+Segmentation   & Which \emph{pixels}? & Per-pixel mask \\
+\bottomrule
+\end{tabular}
+\caption{The three fundamental vision tasks.}
+\end{table}
+
+\noindent
+Classification is the correct choice here because each GTSRB image contains
+exactly one sign, already cropped, and the downstream controller needs only the
+sign's category --- not its position in the frame. Detection would add the cost
+of localisation without adding usable information. In a complete vehicle
+pipeline, a detector would first locate candidate signs and this classifier would
+then identify each crop; the two tasks are complementary, and Project~2 covers
+the detection half.
+
+\subsection{Objectives}
+\begin{enumerate}
+  \item Build a traffic sign classifier using transfer learning from a pretrained backbone.
+  \item Evaluate it with accuracy, per-class precision/recall, and a confusion matrix.
+  \item Export it to ONNX and document a reproducible Jetson deployment path.
+  \item Verify the model is small and fast enough for real-time edge inference.
+\end{enumerate}
+
+%=====================================================================
+\section{Dataset}
+
+\subsection{Description}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Property} & \textbf{Value} \\
+\midrule
+Dataset name        & GTSRB --- German Traffic Sign Recognition Benchmark \\
+Source              & Kaggle (\texttt{meowmeowmeowmeowmeow/gtsrb-german-traffic-sign}) \\
+Number of classes   & 43 \\
+Total training images & 39{,}209 \\
+Training split      & 33{,}328 images (85\%) \\
+Validation split    & 5{,}881 images (15\%) \\
+Image resolution    & Variable ($15\times15$ to $250\times250$), resized to $224\times224$ \\
+\bottomrule
+\end{tabular}
+\caption{Dataset summary.}
+\end{table}
+
+\noindent
+\textbf{Split strategy.} The GTSRB archive provides a \texttt{Train/} directory
+with 43 numbered class sub-folders and a separate \texttt{Test/} directory that
+is \emph{flat} --- its labels live in a CSV rather than in folder names. Because
+the evaluation code expects a folder-per-class layout, the held-out
+\texttt{Test/} directory was not used; instead a 15\% validation split was drawn
+from the training set with a fixed random seed (42), giving a reproducible
+5{,}881-image evaluation set. This is a genuine limitation and is discussed in
+Section~\ref{sec:limitations}.
+
+\subsection{Class Distribution}
+The dataset is substantially imbalanced. Validation support per class ranges from
+\textbf{25} images (class~0, 20\,km/h speed limit) to \textbf{339} images
+(class~2, 50\,km/h speed limit) --- a ratio of roughly 13:1. This reflects the
+real-world frequency of each sign type: common speed limits appear far more often
+than rare warnings.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Class (folder id)} & \textbf{Val support} & \textbf{Share of val set} \\
+\midrule
+2 (Speed limit 50)     & 339 & 5.8\% \\
+1 (Speed limit 30)     & 318 & 5.4\% \\
+13 (Yield)             & 337 & 5.7\% \\
+38 (Keep right)        & 305 & 5.2\% \\
+\midrule
+0 (Speed limit 20)     & 25  & 0.4\% \\
+19 (Dangerous curve L) & 26  & 0.4\% \\
+42 (End no passing)    & 27  & 0.5\% \\
+37 (Go straight/left)  & 31  & 0.5\% \\
+\bottomrule
+\end{tabular}
+\caption{Most and least represented classes in the validation split.}
+\end{table}
+
+\noindent
+Despite this imbalance, every class reached perfect or near-perfect precision and
+recall (Section~\ref{sec:perclass}), so no class weighting or resampling was
+required.
+
+\subsection{Sample Images}
+\begin{figure}[H]
+\centering
+\includegraphics[height=0.62\textheight,keepaspectratio]{sample_images.png}
+\caption{Four random training images from each of the first eight classes,
+used to confirm that labels and folder assignments are correct before training.
+Note the wide variation in illumination, blur and viewing angle.}
+\end{figure}
+
+%=====================================================================
+\section{Methodology}
+
+\subsection{Why Transfer Learning}
+Training a deep network from random initialisation needs a large dataset and long
+schedules. A backbone pretrained on ImageNet has already learned general visual
+features --- edges, textures, shapes --- in its early layers, and those transfer
+to almost any natural-image task. Only the final layers need to be adapted. The
+practical payoff is visible in the results: the network exceeded 90\% validation
+accuracy within three epochs while the backbone was still frozen.
+
+\subsection{Architecture}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Component} & \textbf{Choice} \\
+\midrule
+Backbone            & MobileNetV3-Large (ImageNet pretrained) \\
+Input resolution    & $224 \times 224 \times 3$ \\
+Classification head & Linear layer, 43 outputs \\
+Total parameters    & 4{,}257{,}115 \\
+Trainable (phase 1) & 1{,}285{,}163 \\
+Trainable (phase 2) & 4{,}257{,}115 \\
+\bottomrule
+\end{tabular}
+\caption{Model configuration.}
+\end{table}
+
+\noindent
+\textbf{Why this backbone.} MobileNetV3 is built around depthwise-separable
+convolutions, which cut parameter count and multiply--accumulate operations by
+close to an order of magnitude relative to a standard convolution of the same
+receptive field. That is the property that matters for a Jetson target: at
+4.26\,M parameters the model occupies 17\,MB on disk and sustains 162\,FPS on a
+T4, leaving ample headroom for the rest of a robot's software stack.
+
+\subsection{Two-Phase Training Strategy}
+Training proceeds in two phases:
+
+\begin{enumerate}
+  \item \textbf{Head-only (epochs 1--3).} The backbone is frozen and only the new
+        classifier head trains (1.29\,M of 4.26\,M parameters). The head starts
+        from random weights; letting large gradients from it flow into the
+        pretrained backbone would destroy the very features we want to keep.
+  \item \textbf{Fine-tuning (epochs 4--15).} The backbone is unfrozen and trained
+        at $1\times10^{-4}$, ten times lower than the head's $1\times10^{-3}$, so
+        pretrained features are refined rather than overwritten.
+\end{enumerate}
+
+\noindent
+The effect of the phase switch is the clearest signal in the training curves:
+validation accuracy jumps from 90.6\% to 98.9\% in the single epoch after
+unfreezing (Section~\ref{sec:curves}).
+
+\subsection{Data Augmentation}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Technique} & \textbf{Setting} & \textbf{Purpose} \\
+\midrule
+Random resized crop & scale 0.7--1.0 & Scale and position invariance \\
+Random rotation     & $\pm 10^\circ$ & Camera tilt tolerance \\
+Colour jitter       & 0.2 & Lighting and exposure variation \\
+Horizontal flip     & \textbf{Disabled} & Direction is meaningful for signs \\
+Normalisation       & ImageNet mean/std & Matches pretraining statistics \\
+\bottomrule
+\end{tabular}
+\caption{Augmentation pipeline (training split only).}
+\end{table}
+
+\noindent
+\textbf{Horizontal flipping is deliberately disabled.} Mirroring a
+``turn left ahead'' sign produces an image that looks like ``turn right ahead''
+but carries the original label --- actively teaching the network the wrong
+association. This is a task-specific decision: for most natural-image problems
+flipping is a free source of variety, but for directional signs it is harmful.
+
+Augmentation is applied to the training split only. Validation uses a
+deterministic resize and centre crop, so the metric stays comparable across
+epochs.
+
+\subsection{Hyperparameters}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Optimiser            & AdamW \\
+Head learning rate   & $1 \times 10^{-3}$ \\
+Backbone learning rate & $1 \times 10^{-4}$ \\
+Weight decay         & $1 \times 10^{-4}$ \\
+Batch size           & 64 (521 train / 92 val batches) \\
+Epochs               & 15 (frozen for the first 3) \\
+LR schedule          & Cosine annealing \\
+Loss                 & Cross-entropy, label smoothing 0.1 \\
+Mixed precision      & Enabled (FP16) \\
+Random seed          & 42 \\
+Hardware             & NVIDIA Tesla T4 (Kaggle) \\
+\bottomrule
+\end{tabular}
+\caption{Training hyperparameters.}
+\end{table}
+
+\noindent
+\textbf{Label smoothing} prevents the network from driving its outputs to
+near-certainty on the training set, which both regularises and gives
+better-calibrated confidence scores --- useful when a downstream controller must
+act on the confidence value. It also explains why the reported losses plateau
+near 0.69 rather than approaching zero: with smoothing of 0.1 the loss has a
+non-zero floor even for perfect predictions, so the absolute loss value is not
+comparable to an unsmoothed run.
+
+%=====================================================================
+\section{Results}
+
+\subsection{Training Curves}
+\label{sec:curves}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{training_curves.png}
+\caption{Training and validation loss (left) and accuracy (right) per epoch.}
+\end{figure}
+
+\noindent
+\textbf{Observations.}
+\begin{itemize}
+  \item \textbf{The phase switch is clearly visible at epoch 4.} During the
+        frozen phase (epochs 1--3) validation accuracy climbs steadily from
+        83.7\% to 90.6\%. Unfreezing the backbone produces a step change to
+        98.9\% in one epoch, then 99.8\% by epoch 5.
+  \item \textbf{Validation tracks training closely throughout}, with validation
+        accuracy actually \emph{above} training accuracy for the first five
+        epochs. This is expected rather than anomalous: training accuracy is
+        measured on augmented images (random crops, rotations, colour jitter)
+        while validation uses clean centre crops.
+  \item \textbf{No overfitting.} Validation loss decreases monotonically and
+        never diverges from training loss, so the augmentation and weight decay
+        are adequate for this dataset size.
+  \item \textbf{Convergence by epoch 10.} The best checkpoint was taken at epoch
+        10; epochs 11--15 produced no further improvement, and training stopped
+        at the 15-epoch budget.
+\end{itemize}
+
+\subsection{Overall Performance}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Best validation accuracy & \textbf{99.98\%} (5{,}880 / 5{,}881) \\
+Best epoch               & 10 \\
+Final training accuracy  & 99.997\% \\
+Total misclassifications & \textbf{1} \\
+Macro-averaged F1        & 0.9999 \\
+Weighted-averaged F1     & 0.9998 \\
+Total training time      & 33.2 minutes (15 epochs, T4) \\
+\bottomrule
+\end{tabular}
+\caption{Overall results on the 5{,}881-image validation split.}
+\end{table}
+
+\subsection{Per-Class Performance}
+\label{sec:perclass}
+Of the 43 classes, \textbf{41 achieved perfect precision, recall and F1 of
+1.0000}. Only two classes deviate, and both are consequences of the same single
+misclassified image:
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Support} \\
+\midrule
+13 (Yield)        & 1.0000 & 0.9970 & 0.9985 & 337 \\
+25 (Road work)    & 0.9956 & 1.0000 & 0.9978 & 224 \\
+\midrule
+All other 41 classes & 1.0000 & 1.0000 & 1.0000 & --- \\
+\midrule
+\textbf{Macro avg}    & 0.9999 & 0.9999 & 0.9999 & 5{,}881 \\
+\textbf{Weighted avg} & 0.9998 & 0.9998 & 0.9998 & 5{,}881 \\
+\bottomrule
+\end{tabular}
+\caption{Per-class metrics. Only the two classes involved in the single error
+are listed individually.}
+\end{table}
+
+\subsection{Confusion Matrix}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{confusion_matrix_val.png}
+\caption{Normalised confusion matrix over all 43 classes. The diagonal is
+essentially solid; the single off-diagonal entry is too small to see at this
+scale.}
+\end{figure}
+
+\noindent
+\textbf{Error analysis.} The entire error budget of this model is one image:
+a \textbf{class 13 (Yield)} sign predicted as \textbf{class 25 (Road work)}.
+Both are triangular signs with a red border and a largely white interior. They
+differ in orientation --- Yield points down, Road work points up --- and in the
+central pictogram, which is empty for Yield and shows a working figure for Road
+work. In a small, blurred or poorly lit crop these differences can be hard to
+make out, so this is a plausible confusion rather than an arbitrary one.
+
+\noindent
+\textbf{Note on axis ordering.} GTSRB class folders are named \texttt{0}--\texttt{42}
+and are sorted as \emph{text} by \texttt{ImageFolder}, so the axis order is
+$0, 1, 10, 11, 12, \dots, 2, 20, \dots$ rather than numeric. Training and
+evaluation use the same ordering, so accuracy is unaffected --- but the axis
+labels must be read directly rather than assuming position equals class id.
+
+\subsection{Inference Performance}
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{Metric} & \textbf{Tesla T4 (measured)} \\
+\midrule
+Latency per image (ms)      & \textbf{6.16} \\
+Throughput (FPS)            & \textbf{162.4} \\
+Model size --- PyTorch (MB) & 17.24 \\
+Model size --- ONNX (MB)    & 17.02 \\
+Precision                   & FP32 \\
+Batch size                  & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Inference benchmark on a Tesla T4 (PyTorch, FP32, batch size 1),
+averaged over 100 timed runs after 20 warm-up runs.}
+\end{table}
+
+\noindent
+At 6.16\,ms per image the model has roughly a $5\times$ margin over the 33\,ms
+budget required for 30\,FPS video. A Jetson is slower than a T4, and this margin
+is what makes real-time operation on the target plausible; the on-device figure
+itself has not yet been measured (Section~\ref{sec:limitations}).
+
+%=====================================================================
+\section{Edge Deployment}
+
+\subsection{Export Pipeline}
+\begin{center}
+PyTorch checkpoint $\rightarrow$ ONNX graph $\rightarrow$ TensorRT engine (FP16) $\rightarrow$ Jetson
+\end{center}
+
+\noindent
+ONNX is a framework-neutral graph format; TensorRT consumes it and applies
+device-specific optimisations --- layer fusion, kernel auto-tuning and reduced
+precision --- to produce an engine tuned for the exact GPU it is built on.
+
+\subsection{Export Correctness}
+The exported graph was validated by running identical input through both the
+PyTorch model and the ONNX graph and comparing outputs.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Check} & \textbf{Result} \\
+\midrule
+ONNX graph validity & Passed (\texttt{onnx.checker}) \\
+Max $|$ONNX $-$ PyTorch$|$ & $7 \times 10^{-6}$ \\
+Exporter used & TorchScript \\
+Opset version & 17 \\
+Input tensor  & \texttt{input}, $1 \times 3 \times 224 \times 224$ (static) \\
+Output tensor & \texttt{logits}, $1 \times 43$ \\
+\bottomrule
+\end{tabular}
+\caption{Export verification.}
+\end{table}
+
+\noindent
+A difference of $7\times10^{-6}$ is floating-point noise, confirming the export
+preserved the computation exactly.
+
+\noindent
+\textbf{A note on exporter selection.} PyTorch 2.9 changed the default ONNX
+exporter to a new \texttt{torch.export}-based implementation that requires the
+\texttt{onnxscript} package. On first attempt this caused the export to fail with
+\texttt{ModuleNotFoundError}. Because a failing shell command does not halt a
+notebook, the failure initially went unnoticed and produced a deployment bundle
+containing no model. The export script now explicitly requests the legacy
+TorchScript exporter --- the better-tested path for TensorRT --- and falls back to
+the new exporter only if that is unavailable; the notebook additionally asserts
+that the ONNX file exists before bundling.
+
+\noindent
+A \textbf{static} batch size of 1 is used deliberately: edge inference processes
+one frame at a time, and fixed shapes let TensorRT select optimal kernels at
+build time.
+
+\subsection{Precision and the Accuracy Trade-off}
+All results in this report were measured at full FP32 precision. TensorRT can
+also build FP16 and INT8 engines. FP16 usually costs little or no accuracy for a
+CNN classifier while reducing latency and memory traffic, which makes it the
+standard choice for Jetson deployment and the precision used in the procedure
+below. INT8 is faster still, but it needs a calibration set, and its accuracy
+has to be re-measured rather than assumed. Neither reduced-precision engine was
+benchmarked in this project; doing so is listed as future work in
+Section~\ref{sec:improvements}.
+
+\subsection{Deployment Procedure}
+\begin{lstlisting}[language=bash]
+# On the Jetson, build the FP16 engine
+/usr/src/tensorrt/bin/trtexec \
+    --onnx=classifier.onnx \
+    --saveEngine=classifier.engine \
+    --fp16 --workspace=2048
+
+# Run live inference
+python3 infer_jetson.py --engine classifier.engine \
+        --meta classifier_meta.json --source 0
+\end{lstlisting}
+
+\noindent
+The deployment bundle contains \texttt{classifier.onnx}, a
+\texttt{classifier\_meta.json} sidecar holding the class list and normalisation
+constants, the inference script, and a deployment guide. The inference script
+depends only on ONNX Runtime or TensorRT, NumPy and OpenCV --- \textbf{neither
+PyTorch nor torchvision is required on the device}.
+
+\noindent
+TensorRT engines are tied to the device and library version that built them, so
+the engine must be built on the Jetson itself rather than on the training
+machine.
+
+%=====================================================================
+\section{Discussion}
+
+\subsection{What Worked}
+\begin{itemize}
+  \item \textbf{The two-phase schedule paid off immediately.} Freezing the
+        backbone for three epochs let the randomly-initialised head stabilise;
+        unfreezing then lifted validation accuracy by 8.3 percentage points in a
+        single epoch.
+  \item \textbf{Disabling horizontal flips mattered.} For directional signs,
+        the default augmentation would have injected mislabelled examples.
+  \item \textbf{Validating the dataset layout before training} caught the GTSRB
+        folder-naming mismatch (capitalised \texttt{Train/}, flat \texttt{Test/})
+        in seconds rather than after a failed run.
+  \item \textbf{Reproducibility.} Two independent runs produced identical
+        validation accuracy to four decimal places.
+\end{itemize}
+
+\subsection{Limitations}
+\label{sec:limitations}
+\begin{itemize}
+  \item \textbf{No truly held-out test set.} The reported 99.98\% is on a
+        validation split drawn from the same distribution as training, and it was
+        also the split used to select the best checkpoint. The official GTSRB
+        test set was not used because its flat layout does not match the
+        folder-per-class format the pipeline expects. The headline figure should
+        therefore be read as an upper bound; a genuine held-out evaluation would
+        likely be slightly lower.
+  \item \textbf{GTSRB is an easy benchmark.} Images are pre-cropped around a
+        single centred sign. A real vehicle camera must first \emph{find} signs
+        in a wide scene, at small scale, against cluttered backgrounds --- a much
+        harder problem that this classifier alone does not solve.
+  \item \textbf{No rejection mechanism.} The model always outputs one of 43
+        classes. Shown a bus, a billboard or an unknown sign type, it will
+        confidently return a wrong label.
+  \item \textbf{No on-device measurements.} All latency figures are from a Tesla
+        T4 at FP32, which is considerably faster than any Jetson module, and the
+        FP16 and INT8 TensorRT engines were not benchmarked.
+\end{itemize}
+
+\subsection{Possible Improvements}
+\label{sec:improvements}
+\begin{enumerate}
+  \item \textbf{Evaluate on the official GTSRB test set} by parsing
+        \texttt{Test.csv} to build a folder-per-class view --- the single most
+        valuable next step for an honest performance estimate.
+  \item \textbf{Benchmark on the target hardware.} Build FP16 and calibrated INT8
+        TensorRT engines on a Jetson and measure their latency and accuracy. As
+        an interim step, the same comparison can be run on the free Kaggle T4
+        used for training, to quantify the gain over FP32.
+  \item \textbf{Add a rejection threshold} so that low-confidence inputs are
+        flagged as ``unknown'' rather than forced into a class.
+  \item \textbf{Pair with a detector} (as in Project~2) to build a complete
+        find-then-identify pipeline.
+  \item \textbf{Pruning and INT8 quantisation} (Module 7) to cut the 17\,MB model
+        further, given that accuracy has substantial headroom to spare.
+  \item \textbf{Test-time augmentation} for the remaining hard cases, at the cost
+        of extra latency.
+\end{enumerate}
+
+%=====================================================================
+\section{Conclusion}
+A MobileNetV3-Large classifier fine-tuned on GTSRB with a two-phase transfer
+learning schedule reached 99.98\% validation accuracy, misclassifying a single
+image out of 5{,}881 --- a Yield sign predicted as Road work, two red-bordered
+triangular signs. The model runs at 6.16\,ms per image (162\,FPS) on a
+Tesla T4 and occupies 17\,MB as an ONNX graph whose numerical parity with the
+PyTorch original was verified to $7\times10^{-6}$. With roughly a fivefold margin
+over the 30\,FPS real-time budget and no dependency on PyTorch at inference time,
+the exported model is ready for TensorRT deployment on a Jetson device. Two
+caveats remain: evaluation used a validation split rather than the official
+held-out test set, so the reported accuracy should be treated as an upper bound,
+and latency has so far been measured only on a T4, not on a Jetson.
+
+%=====================================================================
+\section*{Appendix A: Reproducing the Results}
+\begin{lstlisting}[language=bash]
+python src/train.py       --config configs/config.yaml
+python src/evaluate.py    --config configs/config.yaml --split val
+python src/export_onnx.py --config configs/config.yaml
+\end{lstlisting}
+
+\section*{Appendix B: Repository Layout}
+\begin{lstlisting}
+project1_classification/
+  configs/config.yaml        # all hyperparameters
+  src/dataset.py             # data loading and augmentation
+  src/model.py               # backbone + head construction
+  src/train.py               # two-phase training loop
+  src/evaluate.py            # metrics, confusion matrix, benchmark
+  src/export_onnx.py         # ONNX export and verification
+  jetson/infer_jetson.py     # on-device inference
+  jetson/DEPLOYMENT.md       # deployment guide
+  notebooks/project1_kaggle.ipynb
+\end{lstlisting}
+
+\end{document}

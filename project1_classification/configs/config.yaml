@@ -1,0 +1,38 @@
+
+
+data:
+  # Kaggle dataset root. Expected layout:
+  #   root/train/<class_name>/*.jpg
+  #   root/val/<class_name>/*.jpg      (optional - auto-split from train if missing)
+  #   root/test/<class_name>/*.jpg     (optional)
+  root: /kaggle/input/gtsrb-german-traffic-sign
+  val_split: 0.15          # used only when root/val does not exist
+  image_size: 224
+  num_workers: 2
+
+model:
+  # mobilenet_v3_large | efficientnet_b0 | resnet18
+  name: mobilenet_v3_large
+  pretrained: true
+  dropout: 0.2
+
+train:
+  epochs: 15
+  batch_size: 64
+  lr: 0.001                # head LR
+  backbone_lr: 0.0001      # used after unfreezing
+  weight_decay: 0.0001
+  freeze_epochs: 3         # epochs with frozen backbone before fine-tuning
+  label_smoothing: 0.1
+  amp: true                # mixed precision (T4 friendly)
+  early_stop_patience: 5
+  seed: 42
+
+augment:
+  hflip: false             # keep false for traffic signs (direction matters)
+  rotation: 10
+  color_jitter: 0.2
+  random_resized_crop: true
+
+output:
+  dir: /kaggle/working/outputs_p1

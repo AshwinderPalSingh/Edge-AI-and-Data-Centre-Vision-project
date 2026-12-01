@@ -1,0 +1,90 @@
+{
+  "scenario": "city_full_block",
+  "destination": "workshop",
+  "start": "market",
+  "goal": true,
+  "terminal": "arrived",
+  "goal_distance_m": 0.5704436696698268,
+  "traveled_m": 284.76884318050594,
+  "overlaps": [],
+  "contact_guard": [],
+  "traffic_displacement_m": {},
+  "closest_following_gap_m": null,
+  "route_changes": [
+    {
+      "stamp": 10.272,
+      "route": "B1 / C1 / C2 / B2",
+      "closed": []
+    },
+    {
+      "stamp": 27.356,
+      "route": "C1 / B1 / B2 / B3 / C3 / C2 / B2",
+      "closed": [
+        [
+          "B1",
+          "C1"
+        ]
+      ]
+    },
+    {
+      "stamp": 41.692,
+      "route": "B1 / B2 / B3 / C3 / C2 / B2",
+      "closed": [
+        [
+          "B1",
+          "C1"
+        ]
+      ]
+    },
+    {
+      "stamp": 52.94,
+      "route": "B2 / B3 / C3 / C2 / B2",
+      "closed": [
+        [
+          "B1",
+          "C1"
+        ]
+      ]
+    },
+    {
+      "stamp": 65.524,
+      "route": "B3 / C3 / C2 / B2",
+      "closed": [
+        [
+          "B1",
+          "C1"
+        ]
+      ]
+    },
+    {
+      "stamp": 80.692,
+      "route": "C3 / C2 / B2",
+      "closed": [
+        [
+          "B1",
+          "C1"
+        ]
+      ]
+    },
+    {
+      "stamp": 93.028,
+      "route": "C2 / B2",
+      "closed": [
+        [
+          "B1",
+          "C1"
+        ]
+      ]
+    }
+  ],
+  "sign_events": [],
+  "signal_crossings": [],
+  "red_signal_stationary": {},
+  "local_bypass_frames": 0,
+  "turnaround_count": 1,
+  "frames": 291,
+  "duration_sim_s": 89.58399999999999,
+  "camera_command_p95_ms": 567.9999999999969,
+  "last_reason": "destination workshop reached",
+  "detected_both_blockages_at_sim_s": 12.024
+}

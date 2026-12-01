@@ -1,0 +1,291 @@
+{
+  "schema": 1,
+  "scenes": 12,
+  "scene_manifest_sha256": "be087a3178124fefe48b6c68250b43cde90c6fbe1f4728a64664f9958ae955d8",
+  "model_sha256": "b1d35f2f60f593a3c44e80105d7b2fc2db0a697a45094bee91b7d445ebde2895",
+  "replication": true,
+  "test_streets": [
+    "A3-A4",
+    "B0-C0",
+    "B3-C3",
+    "B4-B3",
+    "D0-D1",
+    "D2-C2"
+  ],
+  "python": "3.10.12",
+  "opencv": "5.0.0",
+  "numpy": "2.2.6",
+  "primary_coverage": 0.3,
+  "calibration": null,
+  "test": {
+    "opportunities": 3456,
+    "hazards": 1548,
+    "legacy_actual": {
+      "clear": 1527,
+      "false_clear": 573
+    },
+    "exposure": {
+      "uncensored_visible": 819,
+      "usable_within_recording": 54,
+      "median_delay_s": 9.650434782608695,
+      "visible_left_censored": 135,
+      "late_or_missing": 1476
+    },
+    "unchecked_ingress": 3456,
+    "runtime_states": {
+      "clear": 0,
+      "unknown": 3063,
+      "occupied": 393
+    },
+    "method_curve": {
+      "legacy": {
+        "0.1": {
+          "coverage": 0.1,
+          "risk": 0.37524557956777993,
+          "at_target": true
+        },
+        "0.2": {
+          "coverage": 0.2,
+          "risk": 0.37524557956777993,
+          "at_target": true
+        },
+        "0.3": {
+          "coverage": 0.3,
+          "risk": 0.37524557956778,
+          "at_target": true
+        },
+        "0.4": {
+          "coverage": 0.4,
+          "risk": 0.37524557956777993,
+          "at_target": true
+        },
+        "0.5": {
+          "coverage": 0.4418402777777778,
+          "risk": 0.37524557956778,
+          "at_target": false
+        },
+        "0.6": {
+          "coverage": 0.4418402777777778,
+          "risk": 0.37524557956778,
+          "at_target": false
+        }
+      },
+      "geometry": {
+        "0.1": {
+          "coverage": 0.1,
+          "risk": 0.38696255201109575,
+          "at_target": true
+        },
+        "0.2": {
+          "coverage": 0.2,
+          "risk": 0.38696255201109575,
+          "at_target": true
+        },
+        "0.3": {
+          "coverage": 0.3,
+          "risk": 0.3869625520110957,
+          "at_target": true
+        },
+        "0.4": {
+          "coverage": 0.4,
+          "risk": 0.38696255201109575,
+          "at_target": true
+        },
+        "0.5": {
+          "coverage": 0.5,
+          "risk": 0.3730324074074074,
+          "at_target": true
+        },
+        "0.6": {
+          "coverage": 0.5908564814814815,
+          "risk": 0.3770812928501469,
+          "at_target": false
+        }
+      },
+      "single": {
+        "0.1": {
+          "coverage": 0.1,
+          "risk": 0.3865740740740741,
+          "at_target": true
+        },
+        "0.2": {
+          "coverage": 0.2,
+          "risk": 0.3620949074074074,
+          "at_target": true
+        },
+        "0.3": {
+          "coverage": 0.3,
+          "risk": 0.37530864197530867,
+          "at_target": true
+        },
+        "0.4": {
+          "coverage": 0.4,
+          "risk": 0.3755557595039974,
+          "at_target": true
+        },
+        "0.5": {
+          "coverage": 0.5,
+          "risk": 0.3752085418752085,
+          "at_target": true
+        },
+        "0.6": {
+          "coverage": 0.5908564814814815,
+          "risk": 0.3770812928501469,
+          "at_target": false
+        }
+      },
+      "region_baseline": {
+        "0.1": {
+          "coverage": 0.1,
+          "risk": 0.3674768518518518,
+          "at_target": true
+        },
+        "0.2": {
+          "coverage": 0.2,
+          "risk": 0.362962962962963,
+          "at_target": true
+        },
+        "0.3": {
+          "coverage": 0.3,
+          "risk": 0.370907434600533,
+          "at_target": true
+        },
+        "0.4": {
+          "coverage": 0.4,
+          "risk": 0.37381365740740735,
+          "at_target": true
+        },
+        "0.5": {
+          "coverage": 0.5,
+          "risk": 0.37636645456028717,
+          "at_target": true
+        },
+        "0.6": {
+          "coverage": 0.5908564814814815,
+          "risk": 0.3770812928501469,
+          "at_target": false
+        }
+      },
+      "temporal": {
+        "0.1": {
+          "coverage": 0.1,
+          "risk": 0.3077160493827161,
+          "at_target": true
+        },
+        "0.2": {
+          "coverage": 0.2,
+          "risk": 0.3345114087301587,
+          "at_target": true
+        },
+        "0.3": {
+          "coverage": 0.3,
+          "risk": 0.3443287037037037,
+          "at_target": true
+        },
+        "0.4": {
+          "coverage": 0.4,
+          "risk": 0.3487654320987654,
+          "at_target": true
+        },
+        "0.5": {
+          "coverage": 0.5,
+          "risk": 0.36419753086419754,
+          "at_target": true
+        },
+        "0.6": {
+          "coverage": 0.5908564814814815,
+          "risk": 0.3770812928501469,
+          "at_target": false
+        }
+      },
+      "temporal_fixed_position": {
+        "0.1": {
+          "coverage": 0.1,
+          "risk": 0.30671296296296297,
+          "at_target": true
+        },
+        "0.2": {
+          "coverage": 0.2,
+          "risk": 0.339885085978836,
+          "at_target": true
+        },
+        "0.3": {
+          "coverage": 0.3,
+          "risk": 0.34606481481481477,
+          "at_target": true
+        },
+        "0.4": {
+          "coverage": 0.4,
+          "risk": 0.346412037037037,
+          "at_target": true
+        },
+        "0.5": {
+          "coverage": 0.5,
+          "risk": 0.36538461538461536,
+          "at_target": true
+        },
+        "0.6": {
+          "coverage": 0.5908564814814815,
+          "risk": 0.3770812928501469,
+          "at_target": false
+        }
+      }
+    },
+    "clearance_overhead_p95_ms": 0.6302824999693257
+  },
+  "paired_delta_at_primary": {
+    "legacy": {
+      "percentile95": [
+        -0.04271822570433681,
+        -0.02238634876997989
+      ],
+      "comparable_resamples": 214,
+      "clusters": 6
+    },
+    "geometry": {
+      "percentile95": [
+        -0.0533679360903101,
+        -0.027774157312688362
+      ],
+      "comparable_resamples": 300,
+      "clusters": 6
+    },
+    "single": {
+      "percentile95": [
+        -0.037548225308641985,
+        -0.016645839848353022
+      ],
+      "comparable_resamples": 300,
+      "clusters": 6
+    },
+    "region_baseline": {
+      "percentile95": [
+        -0.035305518812463244,
+        -0.0164539185478631
+      ],
+      "comparable_resamples": 300,
+      "clusters": 6
+    },
+    "temporal_fixed_position": {
+      "percentile95": [
+        -0.015785751028806583,
+        0.008230452674897082
+      ],
+      "comparable_resamples": 300,
+      "clusters": 6
+    }
+  },
+  "fixed_delta_at_primary": {
+    "percentile95": [
+      -0.036704840805717974,
+      -0.016627809943782136
+    ],
+    "comparable_resamples": 300,
+    "clusters": 6
+  },
+  "detector_wall_p95_ms": {
+    "full": 71.88236750010901,
+    "full_and_crop": 139.62118575000204,
+    "road_features": 98.965833249963
+  }
+}

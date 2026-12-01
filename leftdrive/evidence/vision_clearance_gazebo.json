@@ -1,0 +1,191 @@
+{
+  "legacy": {
+    "run": "runs/clearance-live-legacy",
+    "score": {
+      "scenario": "city_static_pass",
+      "destination": "workshop",
+      "start": "market-entry",
+      "goal": true,
+      "terminal": "arrived",
+      "goal_distance_m": 0.6443429804272817,
+      "traveled_m": 109.6264487839768,
+      "overlaps": [],
+      "contact_guard": [],
+      "traffic_displacement_m": {},
+      "closest_following_gap_m": null,
+      "route_changes": [
+        {
+          "stamp": 4.896,
+          "route": "B1 / C1 / C2 / B2",
+          "closed": []
+        },
+        {
+          "stamp": 38.372,
+          "route": "C1 / C2 / B2",
+          "closed": []
+        },
+        {
+          "stamp": 48.96,
+          "route": "C2 / B2",
+          "closed": []
+        }
+      ],
+      "sign_events": [
+        {
+          "label": "13",
+          "action": "yield",
+          "probability": 0.8817520439624786,
+          "relevance": 1.0,
+          "edge": [
+            "B1",
+            "C1"
+          ],
+          "along": 49.34318515860919,
+          "stamp": 16.288,
+          "box": [
+            346,
+            147,
+            374,
+            175
+          ]
+        }
+      ],
+      "signal_crossings": [],
+      "red_signal_stationary": {},
+      "local_bypass_frames": 112,
+      "turnaround_count": 0,
+      "frames": 217,
+      "duration_sim_s": 50.808,
+      "camera_command_p95_ms": 375.99999999999767,
+      "last_reason": "destination workshop reached"
+    },
+    "assessments": []
+  },
+  "shadow": {
+    "run": "runs/clearance-live-shadow",
+    "score": {
+      "scenario": "city_oncoming",
+      "destination": "workshop",
+      "start": "market-entry",
+      "goal": true,
+      "terminal": "arrived",
+      "goal_distance_m": 0.6373148103767408,
+      "traveled_m": 109.44564086371031,
+      "overlaps": [],
+      "contact_guard": [],
+      "traffic_displacement_m": {
+        "traffic_parked_0": 0.0,
+        "traffic_oncoming": 92.33530721528287
+      },
+      "closest_following_gap_m": 11.812024022459816,
+      "route_changes": [
+        {
+          "stamp": 5.492,
+          "route": "B1 / C1 / C2 / B2",
+          "closed": []
+        },
+        {
+          "stamp": 43.86,
+          "route": "C1 / C2 / B2",
+          "closed": []
+        },
+        {
+          "stamp": 54.78,
+          "route": "C2 / B2",
+          "closed": []
+        }
+      ],
+      "sign_events": [
+        {
+          "label": "13",
+          "action": "yield",
+          "probability": 0.8898639380931854,
+          "relevance": 1.0,
+          "edge": [
+            "B1",
+            "C1"
+          ],
+          "along": 49.18321445415947,
+          "stamp": 19.944,
+          "box": [
+            287,
+            147,
+            316,
+            174
+          ]
+        }
+      ],
+      "signal_crossings": [],
+      "red_signal_stationary": {},
+      "local_bypass_frames": 95,
+      "turnaround_count": 0,
+      "frames": 226,
+      "duration_sim_s": 56.288000000000004,
+      "camera_command_p95_ms": 404.00000000000347,
+      "last_reason": "destination workshop reached"
+    },
+    "assessments": [
+      {
+        "state": "occupied",
+        "reason": "tracked conflict",
+        "baseline_clear": false,
+        "frames": 14
+      },
+      {
+        "state": "unknown",
+        "reason": "unchecked junction approach",
+        "baseline_clear": true,
+        "frames": 1
+      }
+    ]
+  },
+  "gate": {
+    "run": "runs/clearance-live-gate",
+    "score": {
+      "scenario": "city_oncoming",
+      "destination": "workshop",
+      "start": "market-entry",
+      "goal": false,
+      "terminal": null,
+      "goal_distance_m": 42.631446324565914,
+      "traveled_m": 9.464446918372866,
+      "overlaps": [],
+      "contact_guard": [],
+      "traffic_displacement_m": {
+        "traffic_parked_0": 0.0,
+        "traffic_oncoming": 92.33530721528287
+      },
+      "closest_following_gap_m": 12.605583876482466,
+      "route_changes": [
+        {
+          "stamp": 5.148,
+          "route": "B1 / C1 / C2 / B2",
+          "closed": []
+        }
+      ],
+      "sign_events": [],
+      "signal_crossings": [],
+      "red_signal_stationary": {},
+      "local_bypass_frames": 0,
+      "turnaround_count": 0,
+      "frames": 234,
+      "duration_sim_s": 62.284000000000006,
+      "camera_command_p95_ms": 416.00000000000034,
+      "last_reason": "waiting for sufficient RGB clearance to pass"
+    },
+    "assessments": [
+      {
+        "state": "occupied",
+        "reason": "tracked conflict",
+        "baseline_clear": false,
+        "frames": 14
+      },
+      {
+        "state": "unknown",
+        "reason": "unchecked junction approach",
+        "baseline_clear": true,
+        "frames": 200
+      }
+    ]
+  }
+}

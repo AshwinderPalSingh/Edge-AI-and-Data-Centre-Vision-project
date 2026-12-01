@@ -1,0 +1,45 @@
+# Project 2 - Object Detection (YOLOv8n)
+# Edit ONLY this file to change dataset / hyperparameters.
+
+data:
+  # Path to the Ultralytics dataset YAML (see configs/data.yaml).
+  # If your Kaggle dataset already ships a data.yaml, point to it directly.
+  yaml: configs/data.yaml
+
+model:
+  weights: yolov8n.pt      # nano: the right size for Jetson
+  image_size: 640
+
+train:
+  epochs: 100             # ~36 min on a T4; 50 was still improving at the end
+  batch_size: 16           # fits a T4 at 640px with yolov8n
+  patience: 20             # early stopping
+  optimizer: auto
+  lr0: 0.01
+  seed: 42
+  amp: true
+  workers: 2
+  cache: false             # set true only for small datasets (uses RAM)
+
+augment:
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  fliplr: 0.5
+  mosaic: 1.0
+  close_mosaic: 10         # disable mosaic for the final N epochs
+
+val:
+  conf: 0.001              # low conf for mAP computation
+  iou: 0.6                 # NMS IoU for validation
+
+deploy:
+  conf: 0.25               # confidence threshold for real deployment
+  iou: 0.45
+
+output:
+  dir: /kaggle/working/outputs_p2
+  run_name: yolov8n_det

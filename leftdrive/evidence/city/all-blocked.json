@@ -1,0 +1,52 @@
+{
+  "scenario": "city_blocked",
+  "destination": "northeast",
+  "start": "market",
+  "goal": false,
+  "terminal": "blocked",
+  "goal_distance_m": 145.6934613351928,
+  "traveled_m": 21.10191150674194,
+  "overlaps": [],
+  "contact_guard": [],
+  "traffic_displacement_m": {
+    "traffic_parked_0": 0.0,
+    "traffic_parked_1": 0.0,
+    "traffic_parked_2": 0.0,
+    "traffic_parked_3": 0.0,
+    "traffic_cross_town": 28.69599999999997,
+    "traffic_north_service": 54.048921957824206
+  },
+  "closest_following_gap_m": 19.967593274531385,
+  "route_changes": [
+    {
+      "stamp": 3.516,
+      "route": "B1 / C1 / D1 / D2 / D3 / D4",
+      "closed": []
+    }
+  ],
+  "sign_events": [
+    {
+      "label": "13",
+      "action": "yield",
+      "probability": 0.8549914658069611,
+      "relevance": 1.0,
+      "edge": [
+        "B1",
+        "C1"
+      ],
+      "along": 50.854982068134966,
+      "stamp": 5.952,
+      "box": [
+        425,
+        147,
+        452,
+        174
+      ]
+    }
+  ],
+  "local_bypass_frames": 0,
+  "frames": 141,
+  "duration_sim_s": 23.851999999999997,
+  "camera_command_p95_ms": 248.00000000000023,
+  "last_reason": "no safe route after waiting"
+}

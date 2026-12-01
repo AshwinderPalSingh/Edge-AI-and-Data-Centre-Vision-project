@@ -1,0 +1,47 @@
+{
+  "source_sha256": "bfd1f44eb2c0d60d47ddbcbb51cc61caaefb2533788fb0b71ffc8ae72b053f44",
+  "matrix": [
+    {
+      "scenario": "competing",
+      "seed": 10
+    },
+    {
+      "scenario": "applicable_priority",
+      "seed": 10
+    },
+    {
+      "scenario": "irrelevant_priority",
+      "seed": 10
+    },
+    {
+      "scenario": "occluded",
+      "seed": 11
+    },
+    {
+      "scenario": "clear",
+      "seed": 12
+    },
+    {
+      "scenario": "slow",
+      "seed": 11
+    },
+    {
+      "scenario": "queue",
+      "seed": 12
+    },
+    {
+      "scenario": "detour",
+      "seed": 11
+    },
+    {
+      "scenario": "blocked",
+      "seed": 12
+    }
+  ],
+  "methods": [
+    "single",
+    "temporal",
+    "geometry"
+  ],
+  "per_run_wall_timeout_s": 125.0
+}
